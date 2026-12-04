@@ -5,23 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#000000" />
-  <title>V-TAPER // 2026–2029</title>
+  <meta name="theme-color" content="#080907" />
+  <title>V-TAPER // 2026–2029 [SLAYER HUD]</title>
   <style>
+    /* ==========================================================================
+       SLAYER / UAC TACTICAL HUD THEME VARIABLES
+       Swap --slayer-logo-url below with url('./9c75758065c8dcdfb2625abfa128f169.jpg')
+       or any custom Mark of the Slayer image path/URL to update the header emblem.
+       ========================================================================== */
     :root {
-      --bg-void: #000000;
-      --bg-surface-1: #0b0b0c;
-      --bg-surface-2: #141416;
-      --bg-surface-3: #1e1e22;
-      --border-subtle: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.24);
-      --text-primary: #ffffff;
-      --text-secondary: #a1a1aa;
-      --text-muted: #636369;
+      /* Swappable Mark of the Slayer Emblem (Pale pinkish-white glyph + four corner runes on pure black) */
+      --slayer-logo-url: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23000000'/%3E%3Cdefs%3E%3CradialGradient id='aura' cx='50%25' cy='50%25' r='48%25'%3E%3Cstop offset='0%25' stop-color='%23dc2626' stop-opacity='0.48'/%3E%3Cstop offset='65%25' stop-color='%237f1d1d' stop-opacity='0.18'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='2.4' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='56' fill='url(%23aura)'/%3E%3Cg fill='%23ffe4e6' filter='url(%23glow)'%3E%3C!-- Top Crest --%3E%3Cpolygon points='55,14 61,12 65,27 54,27'/%3E%3C!-- Main Crossbar --%3E%3Cpolygon points='34,34 83,31 87,37 78,44 74,38 37,40'/%3E%3C!-- Central Vertical Blade --%3E%3Cpolygon points='56,37 64,37 63,99 59,107 57,98'/%3E%3C!-- Left Wing Hook --%3E%3Cpath d='M42,50 L47,50 L50,69 L57,72 L57,78 L45,74 Z'/%3E%3C!-- Right Wing Hook --%3E%3Cpath d='M76,48 L81,50 L77,73 L63,81 L63,74 L72,69 Z'/%3E%3C!-- Four Quadrant Rune Marks --%3E%3Cpolygon points='25,25 32,22 35,28 29,32 24,29'/%3E%3Cpolygon points='88,22 95,20 92,26 96,30 89,31'/%3E%3Cpolygon points='26,86 31,84 33,93 36,86 39,94 35,96 31,90 28,96'/%3E%3Cpolygon points='87,86 92,83 96,88 93,94 87,93 85,89'/%3E%3C/g%3E%3C/svg%3E");
+
+      /* Near-Black & Weathered Gunmetal / Charcoal Surfaces */
+      --metal-void: #070807;
+      --metal-chassis: #0e100d;
+      --metal-plate: #151814;
+      --metal-raised: #1e221d;
+      --metal-edge: #383e35;
+      --metal-rivet: #565e52;
+
+      /* Dark Olive Drab (OD Green) Military Accents */
+      --od-dark: #1b2217;
+      --od-mid: #2c3824;
+      --od-bright: #4b5e3d;
+      --od-border: #3f4f34;
+
+      /* Blood / Rust Crimson Palette */
+      --blood-dark: #3b0808;
+      --blood-core: #8b1111;
+      --blood-bright: #dc2626;
+      --blood-glow: rgba(220, 38, 38, 0.55);
+
+      /* Hellfire Orange-Yellow Telemetry Accents */
+      --hellfire-orange: #ea580c;
+      --hellfire-amber: #f59e0b;
+      --hellfire-yellow: #facc15;
+
+      /* High-Contrast Bone & Off-White Typography (WCAG AA+ Compliant) */
+      --bone-white: #f4f1ea;
+      --bone-muted: #c2bdb0;
+      --bone-dim: #8c887d;
+
+      /* iPhone Safe-Area Insets */
       --safe-top: env(safe-area-inset-top, 47px);
       --safe-bottom: env(safe-area-inset-bottom, 34px);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
-      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+      /* Heavy Condensed Display + Precision Monospace */
+      --font-display: "Impact", "Arial Narrow", "Haettenschweiler", "Oswald", system-ui, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
     }
 
     * {
@@ -30,7 +63,7 @@
       user-select: none;
     }
 
-    input, textarea {
+    input, textarea, select {
       user-select: text;
       -webkit-user-select: text;
     }
@@ -38,15 +71,17 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-void);
-      color: var(--text-primary);
+      background-color: var(--metal-void);
+      color: var(--bone-white);
       font-family: var(--font-sans);
       min-height: 100dvh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Architectural Background Grid */
+    /* ==========================================================================
+       CRT SCANLINES, TACTICAL MESH & INDUSTRIAL NOISE OVERLAY
+       ========================================================================== */
     body::before {
       content: "";
       position: fixed;
@@ -54,14 +89,61 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 32px 32px;
-      mask-image: radial-gradient(ellipse at 50% 20%, black 45%, transparent 95%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 45%, transparent 95%);
+        radial-gradient(circle at 50% 0%, rgba(139, 17, 17, 0.22) 0%, transparent 55%),
+        linear-gradient(to right, rgba(75, 94, 61, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(75, 94, 61, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
     }
 
-    /* App Container centered for Desktop, native full-bleed on iPhone 14 Pro Max (430x932) */
+    /* Subtle CRT Scanline Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+      opacity: 0.55;
+    }
+
+    /* Full-Screen Red Combat Flash Vignette */
+    #combat-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(220, 38, 38, 0.22) 25%, rgba(153, 17, 17, 0.72) 100%);
+      box-shadow: inset 0 0 80px rgba(220, 38, 38, 0.95);
+    }
+
+    #combat-flash.trigger-hit {
+      animation: combatHitFlash 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #combat-flash.trigger-slain {
+      animation: combatSlainFlash 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes combatHitFlash {
+      0% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes combatSlainFlash {
+      0% { opacity: 1; }
+      22% { opacity: 0.35; }
+      40% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+
+    /* Mobile-First 430px Armored Chassis */
     #app-shell {
       position: relative;
       z-index: 1;
@@ -70,9 +152,10 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      border-left: 1px solid rgba(255, 255, 255, 0.06);
-      border-right: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(0, 0, 0, 0.65);
+      background: linear-gradient(180deg, rgba(14, 16, 13, 0.96) 0%, rgba(8, 9, 7, 0.98) 100%);
+      border-left: 2px solid var(--metal-edge);
+      border-right: 2px solid var(--metal-edge);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.95);
     }
 
     @media (max-width: 435px) {
@@ -82,18 +165,21 @@
       }
     }
 
-    /* Boot Screen */
+    /* ==========================================================================
+       GLITCH / CRT BOOT SEQUENCE SCREEN
+       ========================================================================== */
     #boot-screen {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #000000;
+      background: #050504;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px;
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+      padding: 28px;
+      overflow: hidden;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
     }
 
     #boot-screen.fade-out {
@@ -102,128 +188,224 @@
       pointer-events: none;
     }
 
-    .boot-grid {
+    .boot-scan-grid {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 24px 24px;
+        radial-gradient(circle at 50% 42%, rgba(220, 38, 38, 0.25) 0%, transparent 60%),
+        linear-gradient(to right, rgba(75, 94, 61, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(75, 94, 61, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 20px 20px, 20px 20px;
       pointer-events: none;
     }
 
+    .boot-slayer-emblem {
+      width: 96px;
+      height: 96px;
+      background-image: var(--slayer-logo-url);
+      background-size: cover;
+      background-position: center;
+      border: 2px solid var(--blood-bright);
+      box-shadow: 0 0 32px var(--blood-glow), inset 0 0 18px rgba(220, 38, 38, 0.45);
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      margin-bottom: 18px;
+      animation: slayerGlitch 1.4s infinite steps(2, end);
+    }
+
     .boot-logo {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      color: var(--bone-white);
+      text-shadow: 2px 0 var(--blood-bright), -2px 0 var(--hellfire-amber);
+      margin-bottom: 4px;
       position: relative;
+      animation: textGlitch 2.2s infinite;
     }
 
     .boot-sub {
       font-family: var(--font-mono);
       font-size: 11px;
+      font-weight: 700;
       letter-spacing: 0.18em;
-      color: var(--text-secondary);
-      margin-bottom: 34px;
+      color: var(--hellfire-amber);
+      margin-bottom: 28px;
+      text-transform: uppercase;
     }
 
     .boot-bar-wrap {
-      width: 220px;
-      height: 3px;
-      background: var(--bg-surface-3);
-      border-radius: 99px;
-      overflow: hidden;
+      width: 250px;
+      height: 12px;
+      background: var(--metal-plate);
+      border: 1px solid var(--metal-rivet);
+      padding: 2px;
       margin-bottom: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
     }
 
     .boot-bar-fill {
       height: 100%;
       width: 0%;
-      background: #ffffff;
-      border-radius: 99px;
-      transition: width 0.08s linear;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+      background: linear-gradient(90deg, var(--blood-core) 0%, var(--blood-bright) 65%, var(--hellfire-amber) 100%);
+      transition: width 0.07s linear;
+      box-shadow: 0 0 14px var(--blood-bright);
     }
 
     .boot-status {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--bone-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
-    /* Sticky Top Header respecting Dynamic Island */
+    @keyframes slayerGlitch {
+      0%, 92%, 100% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+      94% { transform: translate(-2px, 1px) scale(1.02); filter: brightness(1.35) contrast(1.2); }
+      96% { transform: translate(2px, -1px) scale(0.99); filter: hue-rotate(-15deg); }
+      98% { transform: translate(-1px, 0); }
+    }
+
+    @keyframes textGlitch {
+      0%, 90%, 100% { text-shadow: 2px 0 var(--blood-bright), -1px 0 var(--od-bright); transform: skewX(0deg); }
+      92% { text-shadow: -3px 0 var(--blood-bright), 3px 0 var(--hellfire-yellow); transform: skewX(-6deg); }
+      95% { text-shadow: 3px 0 var(--hellfire-orange), -2px 0 var(--blood-bright); transform: skewX(4deg); }
+    }
+
+    /* ==========================================================================
+       HEAVY UAC / SLAYER TACTICAL HUD HEADER
+       ========================================================================== */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 40;
       padding-top: calc(var(--safe-top) + 8px);
       padding-bottom: 12px;
-      padding-left: 16px;
-      padding-right: 16px;
-      background: rgba(0, 0, 0, 0.84);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
+      padding-left: 14px;
+      padding-right: 14px;
+      background:
+        linear-gradient(180deg, rgba(16, 19, 14, 0.98) 0%, rgba(11, 13, 10, 0.96) 100%);
+      border-bottom: 2px solid var(--blood-core);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85), 0 1px 14px rgba(220, 38, 38, 0.25);
+    }
+
+    /* Bottom Hazard Accent Line on Header */
+    .top-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 3px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--blood-core) 0px,
+        var(--blood-core) 8px,
+        #090a08 8px,
+        #090a08 16px
+      );
     }
 
     .header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .header-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Mark of the Slayer Emblem Badge */
+    .slayer-emblem-box {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      background-color: #000000;
+      background-image: var(--slayer-logo-url);
+      background-size: cover;
+      background-position: center;
+      border: 1.5px solid var(--blood-bright);
+      box-shadow: 0 0 16px var(--blood-glow), inset 0 0 10px rgba(220, 38, 38, 0.4);
+      clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+      animation: auraPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(220, 38, 38, 0.45), inset 0 0 8px rgba(220, 38, 38, 0.35); }
+      50% { box-shadow: 0 0 22px rgba(220, 38, 38, 0.8), inset 0 0 12px rgba(255, 228, 230, 0.25); }
     }
 
     .brand-tag {
       font-family: var(--font-mono);
       font-size: 10px;
-      letter-spacing: 0.16em;
-      color: var(--text-secondary);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--hellfire-amber);
       text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--bone-white);
+      text-shadow: 0 2px 0 #000000;
     }
 
     .pill-btn {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      padding: 7px 11px;
-      border-radius: 999px;
+      background: linear-gradient(180deg, var(--metal-raised) 0%, var(--metal-plate) 100%);
+      border: 1.5px solid var(--metal-rivet);
+      color: var(--bone-white);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 13px;
+      min-height: 36px;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--hellfire-amber);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
     }
 
     .pill-btn:active {
-      transform: scale(0.95);
-      background: var(--bg-surface-3);
-      border-color: var(--border-strong);
+      transform: scale(0.94);
     }
 
     .pill-btn.active-solid {
-      background: #ffffff;
-      color: #000000;
-      border-color: #ffffff;
+      background: linear-gradient(180deg, var(--blood-bright) 0%, var(--blood-core) 100%);
+      color: var(--bone-white);
+      border-color: var(--hellfire-amber);
+      box-shadow: 0 0 14px var(--blood-glow);
     }
 
-    /* 7-Day Quick-Select Strip */
+    /* ==========================================================================
+       7-DAY TACTICAL SELECTOR STRIP
+       ========================================================================== */
     .week-strip {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin-top: 12px;
+      gap: 4px;
+      margin-top: 11px;
     }
 
     .day-chip {
@@ -232,129 +414,140 @@
       align-items: center;
       justify-content: center;
       padding: 7px 2px;
-      border-radius: 12px;
-      background: var(--bg-surface-1);
-      border: 1px solid var(--border-subtle);
+      min-height: 54px;
+      background: linear-gradient(180deg, var(--metal-plate) 0%, var(--metal-chassis) 100%);
+      border: 1px solid var(--metal-edge);
+      color: var(--bone-muted);
       cursor: pointer;
-      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
       position: relative;
     }
 
+    .day-chip:hover {
+      border-color: var(--od-bright);
+      background: var(--od-dark);
+    }
+
     .day-chip:active {
-      transform: scale(0.94);
+      transform: scale(0.92);
     }
 
     .day-chip.selected {
-      background: #ffffff;
-      color: #000000;
-      border-color: #ffffff;
-      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.18);
+      background: linear-gradient(180deg, var(--blood-bright) 0%, var(--blood-dark) 100%);
+      color: var(--bone-white);
+      border-color: var(--hellfire-amber);
+      box-shadow: 0 0 16px var(--blood-glow);
     }
 
     .day-chip .dow {
       font-family: var(--font-mono);
       font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      opacity: 0.65;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: inherit;
     }
 
     .day-chip .dom {
+      font-family: var(--font-mono);
       font-size: 14px;
       font-weight: 800;
       margin: 2px 0;
+      color: var(--bone-white);
     }
 
     .day-chip .split-mini {
-      font-family: var(--font-mono);
-      font-size: 8px;
+      font-family: var(--font-display);
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      opacity: 0.8;
+      letter-spacing: 0.06em;
+      color: var(--hellfire-amber);
+    }
+
+    .day-chip.selected .split-mini {
+      color: var(--hellfire-yellow);
     }
 
     .day-chip .dot-row {
       display: flex;
       gap: 3px;
       margin-top: 3px;
-      height: 4px;
+      height: 5px;
     }
 
     .dot-today {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #ffffff;
-    }
-
-    .day-chip.selected .dot-today {
-      background: #000000;
+      width: 5px;
+      height: 5px;
+      background: var(--hellfire-yellow);
+      transform: rotate(45deg);
     }
 
     .dot-done {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      border: 1px solid #ffffff;
-      background: #ffffff;
+      width: 5px;
+      height: 5px;
+      background: var(--blood-bright);
+      border: 1px solid var(--bone-white);
     }
 
     .day-chip.selected .dot-done {
-      border-color: #000000;
-      background: #000000;
+      background: var(--bone-white);
     }
 
-    /* Main Content Scroll Area */
+    /* ==========================================================================
+       MAIN CONTENT SCROLL & CHAMFERED ARMOR PANELS
+       ========================================================================== */
     .main-scroll {
       flex: 1;
-      padding: 14px 16px calc(116px + var(--safe-bottom));
+      padding: 16px 14px calc(120px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* Smooth Entrance Animation */
-    @keyframes cardEnter {
+    @keyframes hudSlam {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(10px) scale(0.985);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
     .animate-in {
-      animation: cardEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: hudSlam 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* Compact Rest Timer Bar */
+    /* ==========================================================================
+       COMPACT COOLDOWN / REST TIMER HUD MODULE
+       ========================================================================== */
     .timer-card {
-      background: var(--bg-surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 11px 14px;
+      background:
+        linear-gradient(135deg, var(--od-dark) 0%, var(--metal-plate) 65%, var(--metal-raised) 100%);
+      border: 1.5px solid var(--od-border);
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .timer-card.running {
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.06);
+      border-color: var(--hellfire-amber);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.25), inset 0 0 12px rgba(245, 158, 11, 0.12);
     }
 
     .timer-card.finished {
-      border-color: #ffffff;
-      animation: timerPulse 0.6s ease 3;
+      border-color: var(--blood-bright);
+      animation: timerAlertPulse 0.45s ease 4;
     }
 
-    @keyframes timerPulse {
-      0%, 100% { background: var(--bg-surface-1); }
-      50% { background: #26262b; }
+    @keyframes timerAlertPulse {
+      0%, 100% { background: var(--metal-plate); }
+      50% { background: var(--blood-dark); }
     }
 
     .timer-display-wrap {
@@ -363,19 +556,22 @@
     }
 
     .timer-label {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--hellfire-amber);
       text-transform: uppercase;
     }
 
     .timer-clock {
       font-family: var(--font-mono);
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: 0.04em;
+      color: var(--bone-white);
       font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 10px rgba(244, 241, 234, 0.2);
     }
 
     .timer-presets {
@@ -385,34 +581,62 @@
     }
 
     .t-btn {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      background: linear-gradient(180deg, var(--metal-raised) 0%, var(--metal-chassis) 100%);
+      border: 1px solid var(--metal-rivet);
+      color: var(--bone-white);
       font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 8px 9px;
-      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      min-width: 42px;
+      min-height: 40px;
+      padding: 0 8px;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.12s ease;
+      clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+      transition: transform 0.1s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .t-btn:hover {
+      border-color: var(--hellfire-amber);
+      background: var(--od-mid);
     }
 
     .t-btn:active {
-      transform: scale(0.93);
-      background: #ffffff;
-      color: #000000;
+      transform: scale(0.92);
+      background: var(--blood-bright);
+      color: var(--bone-white);
     }
 
     .t-btn.reset-btn {
-      color: var(--text-secondary);
+      color: var(--bone-muted);
+      border-color: var(--blood-core);
     }
 
-    /* Day Hero Banner */
+    /* ==========================================================================
+       MISSION / WORKOUT DAY HERO PLATE
+       ========================================================================== */
     .hero-card {
-      background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface-1) 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 15px 16px;
+      position: relative;
+      background:
+        linear-gradient(180deg, var(--metal-raised) 0%, var(--metal-plate) 100%);
+      border: 1.5px solid var(--metal-rivet);
+      border-left: 4px solid var(--blood-bright);
+      padding: 15px 15px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Hazard Warning Stripe Variant for Rest / Conditioning */
+    .hero-card.hazard-panel {
+      border-left: 4px solid var(--hellfire-amber);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(234, 88, 12, 0.08) 0px,
+          rgba(234, 88, 12, 0.08) 10px,
+          rgba(14, 16, 13, 0.92) 10px,
+          rgba(14, 16, 13, 0.92) 20px
+        ),
+        var(--metal-plate);
     }
 
     .hero-top {
@@ -426,58 +650,101 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
       letter-spacing: 0.12em;
-      padding: 4px 9px;
-      border-radius: 99px;
-      background: var(--bg-surface-3);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      padding: 4px 10px;
+      background: var(--blood-dark);
+      border: 1px solid var(--blood-bright);
+      color: var(--bone-white);
       text-transform: uppercase;
       margin-bottom: 8px;
+      clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+    }
+
+    .hero-card.hazard-panel .cycle-badge {
+      background: rgba(120, 53, 15, 0.45);
+      border-color: var(--hellfire-amber);
+      color: var(--hellfire-yellow);
     }
 
     .hero-title {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.1;
       margin: 0;
+      color: var(--bone-white);
     }
 
     .hero-subtitle {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 4px;
+      font-size: 13px;
+      color: var(--bone-muted);
+      margin-top: 6px;
       line-height: 1.4;
     }
 
     .progress-ring-text {
       font-family: var(--font-mono);
       font-size: 12px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: var(--bg-surface-3);
-      border: 1px solid var(--border-subtle);
+      font-weight: 800;
+      padding: 7px 10px;
+      background: var(--od-dark);
+      border: 1.5px solid var(--od-bright);
+      color: var(--hellfire-yellow);
       white-space: nowrap;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
     }
 
-    /* Exercise Card */
+    /* ==========================================================================
+       WEAPON / EXERCISE ARMOR CARD & BLOOD SPLATTER EFFECTS
+       ========================================================================== */
     .ex-card {
-      background: var(--bg-surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--metal-plate) 0%, var(--metal-chassis) 100%);
+      border: 1.5px solid var(--metal-edge);
       padding: 14px;
-      transition: border-color 0.2s ease;
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+      transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .ex-card:hover {
+      border-color: var(--metal-rivet);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
     }
 
     .ex-card.all-checked {
-      border-color: rgba(255, 255, 255, 0.34);
+      border-color: var(--blood-bright);
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.22);
+    }
+
+    /* Localized Crimson Blood Splatter Overlay on Completed Cards/Rows */
+    .splatter-fx {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 110px;
+      height: 110px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.5) rotate(-12deg);
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1;
+    }
+
+    .ex-card.all-checked .splatter-fx,
+    .ex-card.splatter-burst .splatter-fx {
+      opacity: 0.42;
+      transform: scale(1) rotate(0deg);
     }
 
     .ex-header {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -485,38 +752,45 @@
     }
 
     .ex-name {
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.18;
+      color: var(--bone-white);
     }
 
     .ex-prescription {
       font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-primary);
-      background: var(--bg-surface-3);
-      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--hellfire-yellow);
+      background: var(--od-dark);
+      border: 1px solid var(--od-bright);
       padding: 4px 8px;
-      border-radius: 8px;
       white-space: nowrap;
+      clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
     }
 
     .ex-cue {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 5px;
-      line-height: 1.35;
+      position: relative;
+      z-index: 2;
+      font-size: 12.5px;
+      color: var(--bone-muted);
+      margin-top: 6px;
+      line-height: 1.38;
     }
 
-    /* LAST TIME Progressive Overload Badge */
+    /* LAST TIME Combat Telemetry Bar */
     .last-time-bar {
+      position: relative;
+      z-index: 2;
       margin-top: 10px;
       padding: 8px 10px;
-      border-radius: 11px;
-      background: var(--bg-surface-2);
-      border: 1px dashed rgba(255, 255, 255, 0.16);
+      background: rgba(27, 34, 23, 0.72);
+      border: 1px solid var(--od-border);
+      border-left: 3px solid var(--hellfire-amber);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -527,43 +801,55 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
 
     .lt-tag {
-      font-family: var(--font-mono);
-      font-size: 9px;
+      font-family: var(--font-display);
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.14em;
-      color: var(--text-secondary);
+      color: var(--hellfire-amber);
+      text-transform: uppercase;
     }
 
     .lt-data {
       font-family: var(--font-mono);
       font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-primary);
+      font-weight: 700;
+      color: var(--bone-white);
+      word-break: break-word;
     }
 
     .lt-copy-btn {
-      background: transparent;
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 8px;
+      background: linear-gradient(180deg, var(--metal-raised) 0%, var(--metal-plate) 100%);
+      border: 1.5px solid var(--hellfire-amber);
+      color: var(--hellfire-yellow);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 6px 11px;
+      min-height: 34px;
       cursor: pointer;
       white-space: nowrap;
+      clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .lt-copy-btn:hover {
+      background: var(--hellfire-orange);
+      color: #000000;
     }
 
     .lt-copy-btn:active {
-      background: #ffffff;
-      color: #000000;
+      transform: scale(0.92);
     }
 
     /* Set Rows Table */
     .sets-grid {
+      position: relative;
+      z-index: 2;
       margin-top: 12px;
       display: flex;
       flex-direction: column;
@@ -572,62 +858,63 @@
 
     .set-head-row {
       display: grid;
-      grid-template-columns: 36px 1fr 1fr 44px;
+      grid-template-columns: 36px 1fr 1fr 46px;
       gap: 8px;
       padding: 0 2px;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--bone-dim);
       text-align: center;
+      text-transform: uppercase;
     }
 
     .set-row {
+      position: relative;
       display: grid;
-      grid-template-columns: 36px 1fr 1fr 44px;
+      grid-template-columns: 36px 1fr 1fr 46px;
       gap: 8px;
       align-items: center;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      background: var(--metal-raised);
+      border: 1px solid var(--metal-edge);
       padding: 5px 6px;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
       transition: background 0.16s ease, border-color 0.16s ease;
     }
 
     .set-row.checked {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.32);
+      background: linear-gradient(90deg, rgba(139, 17, 17, 0.42) 0%, rgba(59, 8, 8, 0.55) 100%);
+      border-color: var(--blood-bright);
     }
 
     .set-num {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       text-align: center;
-      color: var(--text-secondary);
+      color: var(--bone-muted);
     }
 
     .set-row.checked .set-num {
-      color: #ffffff;
+      color: var(--hellfire-yellow);
     }
 
-    /* 16px Font Size Mandatory to prevent iOS Safari auto-zoom */
+    /* Mandatory 16px Font Size to Prevent iOS Safari Auto-Zoom */
     .num-input {
       width: 100%;
-      height: 38px;
-      background: var(--bg-surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9px;
-      color: #ffffff;
+      height: 40px;
+      background: #090a08;
+      border: 1.5px solid var(--metal-rivet);
+      color: var(--bone-white);
       font-family: var(--font-mono);
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
       outline: none;
       padding: 0 4px;
       -moz-appearance: textfield;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .num-input::-webkit-outer-spin-button,
@@ -637,112 +924,135 @@
     }
 
     .num-input::placeholder {
-      color: #4a4a52;
-      font-weight: 500;
+      color: var(--bone-dim);
+      font-weight: 600;
     }
 
     .num-input:focus {
-      border-color: #ffffff;
+      border-color: var(--hellfire-amber);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
       background: #000000;
     }
 
     .check-btn {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 40px;
       margin: 0 auto;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface-1);
+      border: 1.5px solid var(--metal-rivet);
+      background: var(--metal-chassis);
       color: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
       transition: all 0.14s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    .check-btn:hover {
+      border-color: var(--blood-bright);
+    }
+
     .check-btn:active {
-      transform: scale(0.9);
+      transform: scale(0.88);
     }
 
     .check-btn.active {
-      background: #ffffff;
-      border-color: #ffffff;
-      color: #000000;
+      background: linear-gradient(180deg, var(--blood-bright) 0%, var(--blood-core) 100%);
+      border-color: var(--hellfire-yellow);
+      color: var(--bone-white);
+      box-shadow: 0 0 14px var(--blood-glow);
     }
 
-    /* Primary Complete Workout Button */
+    /* Primary Complete Workout Action Bar */
     .complete-day-btn {
       width: 100%;
-      padding: 16px;
-      border-radius: 16px;
-      border: 1px solid #ffffff;
-      background: #ffffff;
-      color: #000000;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      min-height: 54px;
+      padding: 15px 16px;
+      border: 2px solid var(--hellfire-amber);
+      background: linear-gradient(180deg, var(--blood-bright) 0%, var(--blood-core) 100%);
+      color: var(--bone-white);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      gap: 10px;
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      box-shadow: 0 6px 24px rgba(220, 38, 38, 0.45);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .complete-day-btn:hover {
+      filter: brightness(1.12);
     }
 
     .complete-day-btn:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .complete-day-btn.completed-state {
-      background: var(--bg-surface-2);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.4);
+      background: linear-gradient(180deg, var(--od-mid) 0%, var(--od-dark) 100%);
+      color: var(--hellfire-yellow);
+      border-color: var(--od-bright);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
     }
 
-    /* Conditioning & Rest Cards */
+    /* Conditioning & Rest Protocol Items */
     .protocol-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 13px 14px;
-      background: var(--bg-surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      background: var(--metal-plate);
+      border: 1.5px solid var(--metal-edge);
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: border-color 0.16s ease, background 0.16s ease;
     }
 
     .protocol-item.checked {
-      border-color: rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--blood-bright);
+      background: linear-gradient(90deg, rgba(139, 17, 17, 0.32) 0%, var(--metal-plate) 100%);
     }
 
-    /* Calendar View (2026 - 2029) */
+    /* ==========================================================================
+       2026–2029 TACTICAL CAMPAIGN MAP (CALENDAR VIEW)
+       ========================================================================== */
     .cal-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: var(--bg-surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      background: var(--metal-plate);
+      border: 1.5px solid var(--metal-rivet);
       padding: 10px 12px;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
     }
 
     .cal-nav-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
+      width: 42px;
+      height: 42px;
+      background: var(--metal-raised);
+      border: 1.5px solid var(--metal-rivet);
+      color: var(--bone-white);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+    }
+
+    .cal-nav-btn:hover:not(:disabled) {
+      border-color: var(--hellfire-amber);
+      background: var(--od-mid);
     }
 
     .cal-nav-btn:disabled {
@@ -756,22 +1066,22 @@
     }
 
     .cal-select {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      color: #ffffff;
+      background: #090a08;
+      border: 1.5px solid var(--metal-rivet);
+      color: var(--hellfire-yellow);
       font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      min-height: 42px;
+      padding: 6px 10px;
       outline: none;
     }
 
     .cal-grid-wrap {
-      background: var(--bg-surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 12px;
+      background: var(--metal-plate);
+      border: 1.5px solid var(--metal-rivet);
+      padding: 12px 10px;
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
     }
 
     .cal-weekdays {
@@ -780,34 +1090,41 @@
       gap: 4px;
       margin-bottom: 8px;
       text-align: center;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--bone-dim);
     }
 
     .cal-days {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      gap: 4px;
     }
 
     .cal-cell {
       aspect-ratio: 1 / 1.18;
-      border-radius: 11px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
+      min-height: 44px;
+      background: var(--metal-raised);
+      border: 1px solid var(--metal-edge);
+      color: var(--bone-white);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 2px;
+      padding: 4px 2px;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+      transition: transform 0.1s ease, border-color 0.12s ease;
     }
 
-    .cal-cell:active {
-      transform: scale(0.93);
+    .cal-cell:hover:not(.empty) {
+      border-color: var(--hellfire-amber);
+    }
+
+    .cal-cell:active:not(.empty) {
+      transform: scale(0.92);
     }
 
     .cal-cell.empty {
@@ -816,52 +1133,69 @@
       cursor: default;
     }
 
+    /* Locked Friday Rest Warning Stripe Cell */
     .cal-cell.is-rest {
-      background: rgba(255, 255, 255, 0.02);
-      opacity: 0.65;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(59, 8, 8, 0.45) 0px,
+        rgba(59, 8, 8, 0.45) 4px,
+        rgba(14, 16, 13, 0.9) 4px,
+        rgba(14, 16, 13, 0.9) 8px
+      );
+      border-color: rgba(139, 17, 17, 0.5);
+      color: var(--bone-muted);
     }
 
     .cal-cell.is-cardio {
-      border-style: dashed;
+      background: var(--od-dark);
+      border-color: var(--od-bright);
     }
 
     .cal-cell.is-selected {
-      background: #ffffff;
-      color: #000000;
-      border-color: #ffffff;
-      opacity: 1;
+      background: linear-gradient(180deg, var(--blood-bright) 0%, var(--blood-dark) 100%);
+      color: var(--bone-white);
+      border-color: var(--hellfire-yellow);
+      box-shadow: 0 0 12px var(--blood-glow);
     }
 
     .cal-cell.is-today:not(.is-selected) {
-      border-color: #ffffff;
-      box-shadow: inset 0 0 0 1px #ffffff;
+      border: 1.5px solid var(--hellfire-amber);
+      box-shadow: inset 0 0 8px rgba(245, 158, 11, 0.35);
     }
 
     .cal-num {
+      font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 800;
     }
 
     .cal-tag {
-      font-family: var(--font-mono);
-      font-size: 7.5px;
+      font-family: var(--font-display);
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      opacity: 0.85;
+      letter-spacing: 0.04em;
+      color: var(--hellfire-amber);
+    }
+
+    .cal-cell.is-rest .cal-tag {
+      color: #f87171;
+    }
+
+    .cal-cell.is-selected .cal-tag {
+      color: var(--hellfire-yellow);
     }
 
     .cal-status-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #ffffff;
+      width: 6px;
+      height: 6px;
+      background: var(--hellfire-yellow);
+      border: 1px solid #000000;
+      transform: rotate(45deg);
     }
 
-    .cal-cell.is-selected .cal-status-dot {
-      background: #000000;
-    }
-
-    /* Storage View */
+    /* ==========================================================================
+       ARMORY / DATA STORAGE TELEMETRY VIEW
+       ========================================================================== */
     .stat-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -869,35 +1203,37 @@
     }
 
     .stat-box {
-      background: var(--bg-surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 12px 10px;
+      background: linear-gradient(180deg, var(--metal-raised) 0%, var(--metal-plate) 100%);
+      border: 1.5px solid var(--metal-rivet);
+      border-top: 3px solid var(--blood-bright);
+      padding: 12px 8px;
       text-align: center;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
     }
 
     .stat-val {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
+      color: var(--hellfire-yellow);
     }
 
     .stat-lbl {
-      font-family: var(--font-mono);
-      font-size: 9px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 0.1em;
-      color: var(--text-secondary);
+      color: var(--bone-muted);
       margin-top: 3px;
       text-transform: uppercase;
     }
 
     .json-box {
       width: 100%;
-      min-height: 150px;
-      background: var(--bg-surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      color: var(--text-primary);
+      min-height: 155px;
+      background: #060706;
+      border: 1.5px solid var(--od-bright);
+      color: #a3e635;
       font-family: var(--font-mono);
       font-size: 16px;
       padding: 12px;
@@ -906,7 +1242,7 @@
     }
 
     .json-box:focus {
-      border-color: #ffffff;
+      border-color: var(--hellfire-amber);
     }
 
     .action-row {
@@ -916,27 +1252,56 @@
     }
 
     .sec-btn {
-      padding: 13px 12px;
-      border-radius: 13px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+      min-height: 46px;
+      padding: 12px 12px;
+      background: linear-gradient(180deg, var(--od-mid) 0%, var(--od-dark) 100%);
+      border: 1.5px solid var(--od-bright);
+      color: var(--bone-white);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       cursor: pointer;
       text-align: center;
-      transition: transform 0.12s ease, background 0.12s ease;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .sec-btn:hover {
+      border-color: var(--hellfire-amber);
     }
 
     .sec-btn:active {
-      transform: scale(0.96);
-      background: #ffffff;
-      color: #000000;
+      transform: scale(0.95);
+      background: var(--blood-bright);
     }
 
-    /* Fixed Frosted Glass Bottom Navigation Dock */
+    .danger-wipe-btn {
+      min-height: 46px;
+      padding: 12px;
+      margin-top: 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(139, 17, 17, 0.35) 0px,
+        rgba(139, 17, 17, 0.35) 10px,
+        rgba(14, 16, 13, 0.95) 10px,
+        rgba(14, 16, 13, 0.95) 20px
+      );
+      border: 1.5px solid var(--blood-bright);
+      color: var(--bone-white);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    }
+
+    /* ==========================================================================
+       HEAVY ARMORED ARENA BOTTOM NAVIGATION DOCK
+       ========================================================================== */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -945,14 +1310,30 @@
       width: 100%;
       max-width: 430px;
       z-index: 50;
-      padding: 10px 18px calc(var(--safe-bottom) + 6px);
-      background: rgba(11, 11, 12, 0.82);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-top: 1px solid var(--border-subtle);
+      padding: 10px 14px calc(var(--safe-bottom) + 6px);
+      background: linear-gradient(180deg, #161914 0%, #090a08 100%);
+      border-top: 2px solid var(--blood-core);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.92);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+    }
+
+    /* Top Hazard Trim on Bottom Dock */
+    .bottom-dock::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--hellfire-orange) 0px,
+        var(--hellfire-orange) 8px,
+        #090a08 8px,
+        #090a08 16px
+      );
     }
 
     .nav-item {
@@ -960,14 +1341,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 8px 6px;
-      border-radius: 14px;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
+      gap: 3px;
+      min-height: 50px;
+      padding: 7px 6px;
+      background: var(--metal-plate);
+      border: 1.5px solid var(--metal-edge);
+      color: var(--bone-muted);
       cursor: pointer;
-      transition: all 0.16s ease;
+      clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%, 0 7px);
+      transition: all 0.14s ease;
+    }
+
+    .nav-item:hover {
+      border-color: var(--metal-rivet);
+      color: var(--bone-white);
     }
 
     .nav-item:active {
@@ -975,36 +1362,41 @@
     }
 
     .nav-item.active {
-      background: var(--bg-surface-3);
-      border-color: var(--border-subtle);
-      color: #ffffff;
+      background: linear-gradient(180deg, var(--blood-bright) 0%, var(--blood-dark) 100%);
+      border-color: var(--hellfire-amber);
+      color: var(--bone-white);
+      box-shadow: 0 0 16px var(--blood-glow);
     }
 
     .nav-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
     }
 
-    /* Custom Toast Notification (No alert/confirm) */
+    /* ==========================================================================
+       DOOM HUD TACTICAL TOAST NOTIFICATION
+       ========================================================================== */
     #toast {
       position: fixed;
       top: calc(var(--safe-top) + 12px);
       left: 50%;
-      transform: translateX(-50%) translateY(-120%);
-      z-index: 9000;
-      background: #ffffff;
-      color: #000000;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 9600;
+      background: linear-gradient(180deg, var(--blood-bright) 0%, var(--blood-dark) 100%);
+      color: var(--bone-white);
+      border: 1.5px solid var(--hellfire-yellow);
+      font-family: var(--font-display);
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      padding: 10px 16px;
-      border-radius: 999px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 20px var(--blood-glow);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: none;
       white-space: nowrap;
     }
@@ -1012,55 +1404,95 @@
     #toast.show {
       transform: translateX(-50%) translateY(0);
     }
+
+    /* ==========================================================================
+       ACCESSIBILITY: PREFERS-REDUCED-MOTION OVERRIDES
+       Disables glitch, flicker, screen flash, and splatter motion while keeping
+       all active/completed states unmistakable.
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      body::after {
+        display: none;
+      }
+
+      #combat-flash {
+        display: none !important;
+      }
+
+      .boot-slayer-emblem,
+      .boot-logo,
+      .slayer-emblem-box {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Sleek Boot / Loading Screen -->
+  <!-- Full-Screen Crimson Combat Flash Overlay -->
+  <div id="combat-flash" aria-hidden="true"></div>
+
+  <!-- UAC / Slayer Glitch Boot Sequence -->
   <div id="boot-screen">
-    <div class="boot-grid"></div>
+    <div class="boot-scan-grid"></div>
+    <div class="boot-slayer-emblem" aria-hidden="true"></div>
     <div class="boot-logo">V-TAPER</div>
-    <div class="boot-sub">HYPERTROPHY OS // 2026–2029</div>
+    <div class="boot-sub">SLAYER COMBAT HUD // 2026–2029</div>
     <div class="boot-bar-wrap">
       <div class="boot-bar-fill" id="boot-bar"></div>
     </div>
-    <div class="boot-status" id="boot-pct">INITIALIZING // 0%</div>
+    <div class="boot-status" id="boot-pct">BOOTING UAC TELEMETRY // 0%</div>
   </div>
 
-  <!-- Toast Banner -->
-  <div id="toast">SAVED</div>
+  <!-- DOOM HUD Toast Banner -->
+  <div id="toast" role="status" aria-live="polite">TARGET LOGGED</div>
 
-  <!-- Main App Shell -->
+  <!-- Main Armored App Shell -->
   <div id="app-shell">
     <header class="top-header" id="top-header"></header>
     <main class="main-scroll" id="main-content"></main>
 
-    <!-- Thumb-Friendly Bottom Navigation Dock -->
-    <nav class="bottom-dock" aria-label="Primary Navigation">
+    <!-- Heavy Arena Bottom Navigation Dock -->
+    <nav class="bottom-dock" aria-label="Primary HUD Navigation">
       <button class="nav-item active" data-tab="workout" onclick="switchTab('workout')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><rect x="6" y="4" width="3" height="16" rx="1"/><rect x="15" y="4" width="3" height="16" rx="1"/>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+          <polygon points="12 2 19 8 15 22 9 22 5 8 12 2"/>
+          <line x1="12" y1="7" x2="12" y2="17"/>
+          <line x1="8" y1="11" x2="16" y2="11"/>
         </svg>
-        <span class="nav-label">Workout</span>
+        <span class="nav-label">Combat</span>
       </button>
       <button class="nav-item" data-tab="calendar" onclick="switchTab('calendar')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+          <polygon points="4 4 20 4 22 7 22 21 2 21 2 7 4 4"/>
+          <line x1="2" y1="10" x2="22" y2="10"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
         </svg>
-        <span class="nav-label">26–29 Cal</span>
+        <span class="nav-label">26–29 Map</span>
       </button>
       <button class="nav-item" data-tab="storage" onclick="switchTab('storage')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+          <polygon points="5 3 19 3 21 6 21 18 19 21 5 21 3 18 3 6 5 3"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="3" y1="15" x2="21" y2="15"/>
+          <circle cx="7" cy="6" r="1" fill="currentColor"/>
+          <circle cx="7" cy="12" r="1" fill="currentColor"/>
         </svg>
-        <span class="nav-label">Storage</span>
+        <span class="nav-label">Armory</span>
       </button>
     </nav>
   </div>
 
   <script>
     /* ==========================================================================
-       1. EXACT 5-DAY V-TAPER SPLIT & CONDITIONING PROTOCOLS
+       1. EXACT 5-DAY V-TAPER SPLIT & CONDITIONING PROTOCOLS (100% PRESERVED)
        ========================================================================== */
     const LIFTING_SPLIT = [
       {
@@ -1336,15 +1768,9 @@
 
     /* ==========================================================================
        2. 3-YEAR ROLLING SCHEDULE ENGINE (JAN 1, 2026 – DEC 31, 2029)
-       Rule:
-       - Every Friday (getDay() === 5) is LOCKED as FULL REST (no gym).
-       - Every Sunday (getDay() === 0) is CONDITIONING (Cardio & Core).
-       - The remaining 5 days of every week (Mon, Tue, Wed, Thu, Sat) cycle
-         continuously in exact order: Push -> Pull -> Legs -> Upper -> Lower.
        ========================================================================== */
     const MIN_DATE_STR = "2026-01-01";
     const MAX_DATE_STR = "2029-12-31";
-    const EPOCH_START = new Date(2026, 0, 1); // Jan 1, 2026
 
     function parseDateStr(str) {
       const [y, m, d] = str.split("-").map(Number);
@@ -1365,8 +1791,7 @@
     }
 
     function getTodayClamped() {
-      const now = new Date();
-      return clampDateStr(formatDateStr(now));
+      return clampDateStr(formatDateStr(new Date()));
     }
 
     function addDays(dateStr, delta) {
@@ -1375,7 +1800,6 @@
       return formatDateStr(d);
     }
 
-    // Build deterministic lookup map for every single day from 2026-01-01 to 2029-12-31
     const SCHEDULE_MAP = new Map();
     (function buildThreeYearSchedule() {
       let cursor = new Date(2026, 0, 1);
@@ -1391,9 +1815,9 @@
             type: "REST",
             code: "REST",
             short: "RST",
-            dayLabel: "FRIDAY // LOCKED FULL REST",
+            dayLabel: "FRIDAY // HELLFIRE COOLDOWN",
             title: "Full Rest — No Gym",
-            focus: "Complete nervous system & muscular recovery"
+            focus: "Mandatory nervous system & muscular regeneration"
           });
         } else if (dow === 0) {
           SCHEDULE_MAP.set(key, {
@@ -1402,7 +1826,7 @@
             short: "C&C",
             dayLabel: "CONDITIONING // CARDIO & CORE",
             title: "Cardio & Core Conditioning",
-            focus: "Waist-tightening core work & Zone 2 aerobic output"
+            focus: "Waist-tightening core armor & Zone 2 aerobic output"
           });
         } else {
           const splitObj = LIFTING_SPLIT[liftCounter % 5];
@@ -1428,8 +1852,8 @@
     const STORAGE_KEY = "vtaper_os_2026_2029_v1";
 
     let appState = {
-      logs: {},          // { "YYYY-MM-DD": { exercises: { exId: [{ weight, reps, done }] }, checklist: { itemId: bool } } }
-      completedDays: {}  // { "YYYY-MM-DD": true }
+      logs: {},
+      completedDays: {}
     };
 
     function loadState() {
@@ -1451,7 +1875,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (err) {
-        showToast("STORAGE FULL");
+        showToast("ARMORY MEMORY FULL");
       }
     }
 
@@ -1468,11 +1892,10 @@
       return appState.logs[dateStr].exercises[exId];
     }
 
-    // Query strictly prior dates for this exerciseId that have at least one logged weight or rep
     function getLastTimeMemory(currentDateStr, exId) {
       const priorDates = Object.keys(appState.logs)
         .filter(d => d < currentDateStr)
-        .sort((a, b) => b.localeCompare(a)); // Descending (most recent first)
+        .sort((a, b) => b.localeCompare(a));
 
       for (const d of priorDates) {
         const sets = appState.logs[d]?.exercises?.[exId];
@@ -1496,7 +1919,7 @@
     }
 
     /* ==========================================================================
-       4. APP UI STATE & REST TIMER WITH WEB AUDIO CHIME
+       4. APP UI STATE, COMBAT FLASH & REST TIMER WITH WEB AUDIO CHIME
        ========================================================================== */
     let activeTab = "workout";
     let selectedDate = getTodayClamped();
@@ -1504,11 +1927,18 @@
     let calMonth = parseDateStr(selectedDate).getMonth();
     let confirmResetArmed = false;
 
-    // Rest Timer State
     let timerSeconds = 90;
     let timerRemaining = 0;
     let timerInterval = null;
     let timerFinishedFlash = false;
+
+    function triggerCombatFlash(mode = "hit") {
+      const flashEl = document.getElementById("combat-flash");
+      if (!flashEl) return;
+      flashEl.classList.remove("trigger-hit", "trigger-slain");
+      void flashEl.offsetWidth; // Force reflow
+      flashEl.classList.add(mode === "slain" ? "trigger-slain" : "trigger-hit");
+    }
 
     function playChime() {
       try {
@@ -1519,9 +1949,9 @@
         [880, 1174.66].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = "sine";
+          osc.type = "sawtooth";
           osc.frequency.setValueAtTime(freq, now + i * 0.14);
-          gain.gain.setValueAtTime(0.18, now + i * 0.14);
+          gain.gain.setValueAtTime(0.16, now + i * 0.14);
           gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.35);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -1546,7 +1976,8 @@
           timerRemaining = 0;
           timerFinishedFlash = true;
           playChime();
-          showToast("REST COMPLETE // NEXT SET");
+          triggerCombatFlash("hit");
+          showToast("COOLDOWN COMPLETE // ENGAGE");
         }
         updateTimerDOM();
       }, 1000);
@@ -1576,14 +2007,14 @@
       card.classList.toggle("running", timerInterval !== null);
       card.classList.toggle("finished", timerFinishedFlash);
       lbl.textContent = timerInterval !== null
-        ? "RESTING // ACTIVE"
+        ? "COOLDOWN // ACTIVE"
         : timerFinishedFlash
-          ? "READY // GO"
-          : "REST TIMER";
+          ? "WEAPONS HOT // GO"
+          : "REST COOLDOWN";
     }
 
     /* ==========================================================================
-       5. TOAST & INTERACTION HANDLERS
+       5. DOOM HUD TOAST & INTERACTION HANDLERS
        ========================================================================== */
     let toastTimeout = null;
     function showToast(msg) {
@@ -1593,7 +2024,7 @@
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         el.classList.remove("show");
-      }, 2100);
+      }, 2200);
     }
 
     function switchTab(tab) {
@@ -1625,7 +2056,7 @@
       calYear = d.getFullYear();
       calMonth = d.getMonth();
       renderApp();
-      showToast("JUMPED TO TODAY");
+      showToast("DEPLOYED TO CURRENT DATE");
     }
 
     function handleSetInput(exId, setIdx, field, value, totalSets) {
@@ -1639,9 +2070,11 @@
       sets[setIdx].done = !sets[setIdx].done;
       saveState();
 
-      // Auto-start 90s rest timer when checking off a set if timer is idle
-      if (sets[setIdx].done && !timerInterval) {
-        startTimer(90);
+      if (sets[setIdx].done) {
+        triggerCombatFlash("hit");
+        if (!timerInterval) {
+          startTimer(90);
+        }
       }
       renderMainContent(false);
     }
@@ -1658,13 +2091,16 @@
       }
       saveState();
       renderMainContent(false);
-      showToast("COPIED PREVIOUS NUMBERS");
+      showToast("PRIOR TELEMETRY LOADED");
     }
 
     function toggleChecklistItem(itemId) {
       if (!appState.logs[selectedDate]) appState.logs[selectedDate] = { exercises: {}, checklist: {} };
       if (!appState.logs[selectedDate].checklist) appState.logs[selectedDate].checklist = {};
       appState.logs[selectedDate].checklist[itemId] = !appState.logs[selectedDate].checklist[itemId];
+      if (appState.logs[selectedDate].checklist[itemId]) {
+        triggerCombatFlash("hit");
+      }
       saveState();
       renderMainContent(false);
     }
@@ -1672,10 +2108,11 @@
     function toggleCompleteDay() {
       if (appState.completedDays[selectedDate]) {
         delete appState.completedDays[selectedDate];
-        showToast("DAY UNMARKED");
+        showToast("PROTOCOL STATUS REOPENED");
       } else {
         appState.completedDays[selectedDate] = true;
-        showToast("SESSION LOGGED COMPLETE");
+        triggerCombatFlash("slain");
+        showToast("RIP & TEAR // PROTOCOL COMPLETE");
       }
       saveState();
       renderHeader();
@@ -1692,12 +2129,11 @@
       const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
       const dowNames = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
-      // Build 7-day strip centered around selectedDate (-3 to +3 days)
       let stripHTML = "";
       for (let offset = -3; offset <= 3; offset++) {
         const dayStr = addDays(selectedDate, offset);
         if (dayStr < MIN_DATE_STR || dayStr > MAX_DATE_STR) {
-          stripHTML += `<div class="day-chip" style="opacity:0.2;pointer-events:none;"><span class="dow">—</span><span class="dom">—</span></div>`;
+          stripHTML += `<div class="day-chip" style="opacity:0.25;pointer-events:none;"><span class="dow">—</span><span class="dom">—</span></div>`;
           continue;
         }
         const info = getScheduleForDate(dayStr);
@@ -1721,12 +2157,15 @@
 
       header.innerHTML = `
         <div class="header-row">
-          <div>
-            <div class="brand-tag">V-TAPER OS // ${dObj.getFullYear()}</div>
-            <div class="header-title">${monthNames[dObj.getMonth()]} ${dObj.getDate()}</div>
+          <div class="header-identity">
+            <div class="slayer-emblem-box" role="img" aria-label="Mark of the Slayer"></div>
+            <div style="min-width:0;">
+              <div class="brand-tag">V-TAPER // 2026–2029</div>
+              <div class="header-title">${monthNames[dObj.getMonth()]} ${dObj.getDate()}, ${dObj.getFullYear()}</div>
+            </div>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            ${selectedDate !== todayStr ? `<button class="pill-btn" onclick="jumpToToday()">TODAY</button>` : `<span class="pill-btn active-solid">LIVE</span>`}
+          <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+            ${selectedDate !== todayStr ? `<button class="pill-btn" onclick="jumpToToday()">TODAY</button>` : `<span class="pill-btn active-solid">ACTIVE</span>`}
           </div>
         </div>
         ${activeTab === "workout" ? `<div class="week-strip">${stripHTML}</div>` : ""}
@@ -1736,6 +2175,17 @@
     /* ==========================================================================
        7. WORKOUT, CALENDAR, AND STORAGE VIEW RENDERERS
        ========================================================================== */
+    const BLOOD_SPLATTER_SVG = `
+      <svg class="splatter-fx" viewBox="0 0 100 100" fill="#dc2626" aria-hidden="true">
+        <path d="M56,22 C63,14 75,18 74,28 C82,27 89,35 82,43 C90,48 86,60 76,58 C77,67 66,73 60,65 C54,74 42,70 44,60 C35,61 30,49 38,44 C31,37 37,26 46,29 C47,20 53,18 56,22 Z"/>
+        <circle cx="88" cy="18" r="3.5"/>
+        <circle cx="24" cy="31" r="2.8"/>
+        <circle cx="84" cy="72" r="4"/>
+        <circle cx="38" cy="78" r="2.5"/>
+        <circle cx="68" cy="84" r="3"/>
+      </svg>
+    `;
+
     function renderMainContent(animate = true) {
       const main = document.getElementById("main-content");
       const animClass = animate ? "animate-in" : "";
@@ -1744,11 +2194,10 @@
         const sched = getScheduleForDate(selectedDate);
         const isDayDone = !!appState.completedDays[selectedDate];
 
-        // Compact Rest Timer Bar
         let html = `
           <div id="rest-timer-card" class="timer-card ${timerInterval ? "running" : ""} ${timerFinishedFlash ? "finished" : ""} ${animClass}">
             <div class="timer-display-wrap">
-              <span id="rest-timer-label" class="timer-label">${timerInterval ? "RESTING // ACTIVE" : "REST TIMER"}</span>
+              <span id="rest-timer-label" class="timer-label">${timerInterval ? "COOLDOWN // ACTIVE" : "REST COOLDOWN"}</span>
               <span id="rest-timer-clock" class="timer-clock">${formatClock(timerRemaining)}</span>
             </div>
             <div class="timer-presets">
@@ -1761,7 +2210,6 @@
         `;
 
         if (sched.type === "LIFT") {
-          // Calculate completed sets count
           let totalSets = 0;
           let completedSets = 0;
           sched.exercises.forEach(ex => {
@@ -1788,7 +2236,7 @@
             const allChecked = sets.every(s => s.done);
             const lastTime = getLastTimeMemory(selectedDate, ex.id);
 
-            let lastTimeSummary = "NO PRIOR LOG — SET BASELINE";
+            let lastTimeSummary = "NO PRIOR TELEMETRY — ESTABLISH BASELINE";
             if (lastTime) {
               const formattedSets = lastTime.sets
                 .filter(s => s.weight !== "" || s.reps !== "")
@@ -1830,7 +2278,7 @@
                     onclick="toggleSetCheck('${ex.id}', ${i}, ${ex.sets})"
                     aria-label="Complete Set ${i + 1}"
                   >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </button>
@@ -1840,6 +2288,7 @@
 
             html += `
               <section class="ex-card ${allChecked ? "all-checked" : ""} ${animClass}" style="animation-delay:${idx * 0.03}s">
+                ${BLOOD_SPLATTER_SVG}
                 <div class="ex-header">
                   <div class="ex-name">${ex.name}</div>
                   <div class="ex-prescription">${ex.prescription}</div>
@@ -1859,7 +2308,7 @@
                     <span>SET</span>
                     <span>WEIGHT</span>
                     <span>REPS</span>
-                    <span>DONE</span>
+                    <span>KILL</span>
                   </div>
                   ${setRowsHTML}
                 </div>
@@ -1869,13 +2318,13 @@
 
           html += `
             <button class="complete-day-btn ${isDayDone ? "completed-state" : ""}" onclick="toggleCompleteDay()">
-              ${isDayDone ? "✓ WORKOUT COMPLETED (TAP TO UNDO)" : "COMPLETE WORKOUT"}
+              ${isDayDone ? "✓ PROTOCOL SLAIN (TAP TO UNDO)" : "COMPLETE WORKOUT"}
             </button>
           `;
         } else if (sched.type === "CARDIO") {
           const checklist = appState.logs[selectedDate]?.checklist || {};
           html += `
-            <div class="hero-card ${animClass}">
+            <div class="hero-card hazard-panel ${animClass}">
               <div class="cycle-badge">${sched.dayLabel}</div>
               <h1 class="hero-title">${sched.title}</h1>
               <div class="hero-subtitle">${sched.focus}. Keeps waist tight while preserving lifting recovery.</div>
@@ -1887,11 +2336,11 @@
             html += `
               <div class="protocol-item ${checked ? "checked" : ""} ${animClass}">
                 <div>
-                  <div class="ex-name" style="font-size:14.5px;">${item.title}</div>
+                  <div class="ex-name" style="font-size:17px;">${item.title}</div>
                   <div class="ex-cue">${item.detail}</div>
                 </div>
                 <button class="check-btn ${checked ? "active" : ""}" onclick="toggleChecklistItem('${item.id}')">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
                 </button>
@@ -1901,17 +2350,16 @@
 
           html += `
             <button class="complete-day-btn ${isDayDone ? "completed-state" : ""}" onclick="toggleCompleteDay()">
-              ${isDayDone ? "✓ CONDITIONING COMPLETED" : "MARK CONDITIONING COMPLETE"}
+              ${isDayDone ? "✓ CONDITIONING COMPLETE" : "MARK CONDITIONING COMPLETE"}
             </button>
           `;
         } else {
-          // FRIDAY FULL REST
           const checklist = appState.logs[selectedDate]?.checklist || {};
           html += `
-            <div class="hero-card ${animClass}">
+            <div class="hero-card hazard-panel ${animClass}">
               <div class="cycle-badge">${sched.dayLabel}</div>
               <h1 class="hero-title">${sched.title}</h1>
-              <div class="hero-subtitle">Fridays are permanently locked as Full Rest across the 2026–2029 calendar. Zero lifting—grow while you recover.</div>
+              <div class="hero-subtitle">MANDATORY RECOVERY // HELLFIRE COOLDOWN. Fridays are permanently locked as Full Rest across 2026–2029.</div>
             </div>
           `;
 
@@ -1920,11 +2368,11 @@
             html += `
               <div class="protocol-item ${checked ? "checked" : ""} ${animClass}">
                 <div>
-                  <div class="ex-name" style="font-size:14.5px;">${item.title}</div>
+                  <div class="ex-name" style="font-size:17px;">${item.title}</div>
                   <div class="ex-cue">${item.detail}</div>
                 </div>
                 <button class="check-btn ${checked ? "active" : ""}" onclick="toggleChecklistItem('${item.id}')">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
                 </button>
@@ -1948,7 +2396,7 @@
     }
 
     /* ==========================================================================
-       8. 3-YEAR CALENDAR VIEW (2026–2029)
+       8. 3-YEAR CAMPAIGN CALENDAR VIEW (2026–2029)
        ========================================================================== */
     function changeCalMonth(delta) {
       let m = calMonth + delta;
@@ -2011,7 +2459,7 @@
           >
             <span class="cal-num">${day}</span>
             <span class="cal-tag">${sched.short}</span>
-            ${isDone ? `<span class="cal-status-dot"></span>` : `<span style="height:5px;"></span>`}
+            ${isDone ? `<span class="cal-status-dot"></span>` : `<span style="height:6px;"></span>`}
           </button>
         `;
       }
@@ -2021,16 +2469,16 @@
 
       container.innerHTML = `
         <div class="hero-card ${animClass}">
-          <div class="cycle-badge">ROLLING 3-YEAR ENGINE</div>
-          <h1 class="hero-title">2026–2029 Schedule</h1>
-          <div class="hero-subtitle">Fridays locked Full Rest · Sundays Cardio & Core · 5-Day V-Taper Split continuously mapped. Tap any date to log.</div>
+          <div class="cycle-badge">ROLLING 3-YEAR CAMPAIGN</div>
+          <h1 class="hero-title">2026–2029 Deployment Map</h1>
+          <div class="hero-subtitle">Fridays locked Full Rest · Sundays Cardio & Core · 5-Day V-Taper Split continuously cycled. Tap any sector to log.</div>
         </div>
 
         <div class="cal-controls ${animClass}">
           <button class="cal-nav-btn" ${prevDisabled} onclick="changeCalMonth(-1)">‹</button>
           <div class="cal-select-group">
-            <select class="cal-select" onchange="setCalMonthYear(${calYear}, this.value)">${monthOptions}</select>
-            <select class="cal-select" onchange="setCalMonthYear(this.value, ${calMonth})">${yearOptions}</select>
+            <select class="cal-select" aria-label="Select Month" onchange="setCalMonthYear(${calYear}, this.value)">${monthOptions}</select>
+            <select class="cal-select" aria-label="Select Year" onchange="setCalMonthYear(this.value, ${calMonth})">${yearOptions}</select>
           </div>
           <button class="cal-nav-btn" ${nextDisabled} onclick="changeCalMonth(1)">›</button>
         </div>
@@ -2045,17 +2493,17 @@
         </div>
 
         <div class="hero-card ${animClass}" style="padding:12px 14px;">
-          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--text-secondary);">
-            <span>PSH / PUL / LEG / UPR / LWR = LIFT</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--bone-muted);">
+            <span>PSH/PUL/LEG/UPR/LWR = LIFT</span>
             <span>C&C = CARDIO & CORE</span>
-            <span>RST = LOCKED FRIDAY</span>
+            <span style="color:#f87171;">RST = LOCKED FRIDAY</span>
           </div>
         </div>
       `;
     }
 
     /* ==========================================================================
-       9. STORAGE TAB (STATS, CLIPBOARD JSON BACKUP / RESTORE)
+       9. ARMORY / DATA STORAGE VIEW (CLIPBOARD JSON BACKUP / RESTORE / RESET)
        ========================================================================== */
     function renderStorageView(container, animClass) {
       const completedCount = Object.keys(appState.completedDays).length;
@@ -2075,9 +2523,9 @@
 
       container.innerHTML = `
         <div class="hero-card ${animClass}">
-          <div class="cycle-badge">LOCAL PERSISTENCE // JSON</div>
-          <h1 class="hero-title">Data & Backup</h1>
-          <div class="hero-subtitle">All weights, reps, checkmarks, and "LAST TIME" records are saved offline on this device.</div>
+          <div class="cycle-badge">LOCAL VAULT // JSON</div>
+          <h1 class="hero-title">Armory & Telemetry</h1>
+          <div class="hero-subtitle">All weights, reps, kill-checks, and "LAST TIME" combat logs persist offline on this device.</div>
         </div>
 
         <div class="stat-grid ${animClass}">
@@ -2087,7 +2535,7 @@
           </div>
           <div class="stat-box">
             <div class="stat-val">${totalCompletedSets}</div>
-            <div class="stat-lbl">Sets Done</div>
+            <div class="stat-lbl">Sets Slain</div>
           </div>
           <div class="stat-box">
             <div class="stat-val">${loggedDatesCount}</div>
@@ -2100,18 +2548,17 @@
             <div class="ex-name">JSON Backup / Restore</div>
             <div class="ex-prescription">${(exportStr.length / 1024).toFixed(1)} KB</div>
           </div>
-          <textarea id="json-textarea" class="json-box" spellcheck="false">${exportStr}</textarea>
+          <textarea id="json-textarea" class="json-box" spellcheck="false" aria-label="JSON Telemetry Data">${exportStr}</textarea>
           <div class="action-row">
             <button class="sec-btn" onclick="copyJsonBackup()">COPY JSON</button>
             <button class="sec-btn" onclick="restoreJsonBackup()">RESTORE JSON</button>
           </div>
           <button
             id="wipe-btn"
-            class="sec-btn"
-            style="border-color:rgba(255,255,255,0.2);color:var(--text-secondary);margin-top:4px;"
+            class="danger-wipe-btn"
             onclick="handleWipeStorage()"
           >
-            RESET ALL DATA
+            PURGE ALL DATA
           </button>
         </div>
       `;
@@ -2125,7 +2572,7 @@
       textarea.setSelectionRange(0, 999999);
       try {
         document.execCommand("copy");
-        showToast("JSON COPIED TO CLIPBOARD");
+        showToast("SLAYER DATA ARCHIVED TO CLIPBOARD");
       } catch (e) {
         showToast("SELECT & COPY MANUALLY");
       }
@@ -2137,7 +2584,7 @@
       try {
         const parsed = JSON.parse(textarea.value.trim());
         if (!parsed || typeof parsed !== "object" || typeof parsed.logs !== "object") {
-          showToast("INVALID JSON FORMAT");
+          showToast("CORRUPT JSON PAYLOAD");
           return;
         }
         appState = {
@@ -2146,9 +2593,10 @@
         };
         saveState();
         renderApp();
-        showToast("BACKUP RESTORED");
+        triggerCombatFlash("hit");
+        showToast("UAC TELEMETRY RESTORED");
       } catch (err) {
-        showToast("JSON PARSE ERROR");
+        showToast("JSON SYNTAX ERROR");
       }
     }
 
@@ -2157,9 +2605,9 @@
       if (!confirmResetArmed) {
         confirmResetArmed = true;
         if (btn) {
-          btn.textContent = "TAP AGAIN TO CONFIRM WIPE";
-          btn.style.background = "#ffffff";
-          btn.style.color = "#000000";
+          btn.textContent = "CONFIRM DATA PURGE (TAP AGAIN)";
+          btn.style.background = "var(--blood-bright)";
+          btn.style.borderColor = "var(--hellfire-yellow)";
         }
         return;
       }
@@ -2167,11 +2615,12 @@
       saveState();
       confirmResetArmed = false;
       renderApp();
-      showToast("ALL DATA CLEARED");
+      triggerCombatFlash("slain");
+      showToast("ARMORY DATABASE PURGED");
     }
 
     /* ==========================================================================
-       10. INITIALIZATION & ANIMATED BOOT SEQUENCE
+       10. INITIALIZATION & GLITCH BOOT SEQUENCE
        ========================================================================== */
     function renderApp() {
       renderHeader();
@@ -2183,16 +2632,24 @@
       const pct = document.getElementById("boot-pct");
       const screen = document.getElementById("boot-screen");
 
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        bar.style.width = "100%";
+        pct.textContent = "SLAYER HUD ONLINE // 100%";
+        setTimeout(() => screen.classList.add("fade-out"), 120);
+        return;
+      }
+
       let progress = 0;
       const stages = [
-        "MOUNTING 2026–2029 CALENDAR...",
-        "LOADING V-TAPER SPLIT...",
-        "SYNCING LOCAL MEMORY...",
-        "SYSTEM READY"
+        "MOUNTING 2026–2029 HELL-MAP...",
+        "ARMING V-TAPER SPLIT...",
+        "SYNCING SLAYER TELEMETRY...",
+        "RIP & TEAR // ONLINE"
       ];
 
       const step = setInterval(() => {
-        progress += Math.floor(Math.random() * 14) + 9;
+        progress += Math.floor(Math.random() * 15) + 10;
         if (progress >= 100) {
           progress = 100;
           clearInterval(step);
@@ -2200,7 +2657,7 @@
           pct.textContent = `${stages[3]} // 100%`;
           setTimeout(() => {
             screen.classList.add("fade-out");
-          }, 220);
+          }, 240);
         } else {
           bar.style.width = `${progress}%`;
           const stageIdx = Math.min(2, Math.floor(progress / 34));
