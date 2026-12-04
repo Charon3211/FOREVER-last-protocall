@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#000000" />
+  <title>V-TAPER // 2026–2029</title>
+  <style>
+    :root {
+      --bg-void: #000000;
+      --bg-surface-1: #0b0b0c;
+      --bg-surface-2: #141416;
+      --bg-surface-3: #1e1e22;
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #636369;
+      --safe-top: env(safe-area-inset-top, 47px);
+      --safe-bottom: env(safe-area-inset-bottom, 34px);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Architectural Background Grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse at 50% 20%, black 45%, transparent 95%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 45%, transparent 95%);
+    }
+
+    /* App Container centered for Desktop, native full-bleed on iPhone 14 Pro Max (430x932) */
+    #app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    @media (max-width: 435px) {
+      #app-shell {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    /* Boot Screen */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+    }
+
+    #boot-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .boot-logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .boot-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--text-secondary);
+      margin-bottom: 34px;
+    }
+
+    .boot-bar-wrap {
+      width: 220px;
+      height: 3px;
+      background: var(--bg-surface-3);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .boot-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 99px;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+    }
+
+    .boot-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+    }
+
+    /* Sticky Top Header respecting Dynamic Island */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: calc(var(--safe-top) + 8px);
+      padding-bottom: 12px;
+      padding-left: 16px;
+      padding-right: 16px;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .pill-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+      background: var(--bg-surface-3);
+      border-color: var(--border-strong);
+    }
+
+    .pill-btn.active-solid {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    /* 7-Day Quick-Select Strip */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-top: 12px;
+    }
+
+    .day-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 2px;
+      border-radius: 12px;
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .day-chip:active {
+      transform: scale(0.94);
+    }
+
+    .day-chip.selected {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.18);
+    }
+
+    .day-chip .dow {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      opacity: 0.65;
+    }
+
+    .day-chip .dom {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+
+    .day-chip .split-mini {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      opacity: 0.8;
+    }
+
+    .day-chip .dot-row {
+      display: flex;
+      gap: 3px;
+      margin-top: 3px;
+      height: 4px;
+    }
+
+    .dot-today {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .day-chip.selected .dot-today {
+      background: #000000;
+    }
+
+    .dot-done {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      background: #ffffff;
+    }
+
+    .day-chip.selected .dot-done {
+      border-color: #000000;
+      background: #000000;
+    }
+
+    /* Main Content Scroll Area */
+    .main-scroll {
+      flex: 1;
+      padding: 14px 16px calc(116px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Smooth Entrance Animation */
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: cardEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Compact Rest Timer Bar */
+    .timer-card {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .timer-card.running {
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.06);
+    }
+
+    .timer-card.finished {
+      border-color: #ffffff;
+      animation: timerPulse 0.6s ease 3;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { background: var(--bg-surface-1); }
+      50% { background: #26262b; }
+    }
+
+    .timer-display-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timer-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .timer-clock {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-presets {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .t-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .t-btn:active {
+      transform: scale(0.93);
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .t-btn.reset-btn {
+      color: var(--text-secondary);
+    }
+
+    /* Day Hero Banner */
+    .hero-card {
+      background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface-1) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 15px 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cycle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .hero-subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .progress-ring-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    /* Exercise Card */
+    .ex-card {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .ex-card.all-checked {
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .ex-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ex-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .ex-prescription {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .ex-cue {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    /* LAST TIME Progressive Overload Badge */
+    .last-time-bar {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--bg-surface-2);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lt-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lt-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+    }
+
+    .lt-data {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .lt-copy-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lt-copy-btn:active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    /* Set Rows Table */
+    .sets-grid {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .set-head-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 44px;
+      gap: 8px;
+      padding: 0 2px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 44px;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 5px 6px;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .set-row.checked {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .set-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .set-row.checked .set-num {
+      color: #ffffff;
+    }
+
+    /* 16px Font Size Mandatory to prevent iOS Safari auto-zoom */
+    .num-input {
+      width: 100%;
+      height: 38px;
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      padding: 0 4px;
+      -moz-appearance: textfield;
+      transition: border-color 0.15s ease;
+    }
+
+    .num-input::-webkit-outer-spin-button,
+    .num-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .num-input::placeholder {
+      color: #4a4a52;
+      font-weight: 500;
+    }
+
+    .num-input:focus {
+      border-color: #ffffff;
+      background: #000000;
+    }
+
+    .check-btn {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-1);
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .check-btn:active {
+      transform: scale(0.9);
+    }
+
+    .check-btn.active {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #000000;
+    }
+
+    /* Primary Complete Workout Button */
+    .complete-day-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #ffffff;
+      background: #ffffff;
+      color: #000000;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .complete-day-btn:active {
+      transform: scale(0.98);
+    }
+
+    .complete-day-btn.completed-state {
+      background: var(--bg-surface-2);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Conditioning & Rest Cards */
+    .protocol-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+    }
+
+    .protocol-item.checked {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Calendar View (2026 - 2029) */
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .cal-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .cal-select-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cal-select {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .cal-grid-wrap {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1.18;
+      border-radius: 11px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 2px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .cal-cell:active {
+      transform: scale(0.93);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-cell.is-rest {
+      background: rgba(255, 255, 255, 0.02);
+      opacity: 0.65;
+    }
+
+    .cal-cell.is-cardio {
+      border-style: dashed;
+    }
+
+    .cal-cell.is-selected {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      opacity: 1;
+    }
+
+    .cal-cell.is-today:not(.is-selected) {
+      border-color: #ffffff;
+      box-shadow: inset 0 0 0 1px #ffffff;
+    }
+
+    .cal-num {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .cal-tag {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      opacity: 0.85;
+    }
+
+    .cal-status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .cal-cell.is-selected .cal-status-dot {
+      background: #000000;
+    }
+
+    /* Storage View */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .json-box {
+      width: 100%;
+      min-height: 150px;
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      padding: 12px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .json-box:focus {
+      border-color: #ffffff;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sec-btn {
+      padding: 13px 12px;
+      border-radius: 13px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .sec-btn:active {
+      transform: scale(0.96);
+      background: #ffffff;
+      color: #000000;
+    }
+
+    /* Fixed Frosted Glass Bottom Navigation Dock */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      z-index: 50;
+      padding: 10px 18px calc(var(--safe-bottom) + 6px);
+      background: rgba(11, 11, 12, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-item:active {
+      transform: scale(0.94);
+    }
+
+    .nav-item.active {
+      background: var(--bg-surface-3);
+      border-color: var(--border-subtle);
+      color: #ffffff;
+    }
+
+    .nav-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Custom Toast Notification (No alert/confirm) */
+    #toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      z-index: 9000;
+      background: #ffffff;
+      color: #000000;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sleek Boot / Loading Screen -->
+  <div id="boot-screen">
+    <div class="boot-grid"></div>
+    <div class="boot-logo">V-TAPER</div>
+    <div class="boot-sub">HYPERTROPHY OS // 2026–2029</div>
+    <div class="boot-bar-wrap">
+      <div class="boot-bar-fill" id="boot-bar"></div>
+    </div>
+    <div class="boot-status" id="boot-pct">INITIALIZING // 0%</div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast">SAVED</div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell">
+    <header class="top-header" id="top-header"></header>
+    <main class="main-scroll" id="main-content"></main>
+
+    <!-- Thumb-Friendly Bottom Navigation Dock -->
+    <nav class="bottom-dock" aria-label="Primary Navigation">
+      <button class="nav-item active" data-tab="workout" onclick="switchTab('workout')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><rect x="6" y="4" width="3" height="16" rx="1"/><rect x="15" y="4" width="3" height="16" rx="1"/>
+        </svg>
+        <span class="nav-label">Workout</span>
+      </button>
+      <button class="nav-item" data-tab="calendar" onclick="switchTab('calendar')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span class="nav-label">26–29 Cal</span>
+      </button>
+      <button class="nav-item" data-tab="storage" onclick="switchTab('storage')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+        </svg>
+        <span class="nav-label">Storage</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. EXACT 5-DAY V-TAPER SPLIT & CONDITIONING PROTOCOLS
+       ========================================================================== */
+    const LIFTING_SPLIT = [
+      {
+        code: "PUSH",
+        short: "PSH",
+        dayLabel: "DAY 1 // PUSH",
+        title: "Push — Chest, Delts & Triceps",
+        focus: "Upper chest shelf, capped lateral delts & triceps",
+        exercises: [
+          {
+            id: "incline_press",
+            name: "Incline Press",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Builds the upper chest shelf that makes your torso look broader"
+          },
+          {
+            id: "pec_deck",
+            name: "Pec Deck",
+            prescription: "3×10-15",
+            sets: 3,
+            cue: "Full stretch at the bottom, hard squeeze across the sternum"
+          },
+          {
+            id: "high_low_cable_fly",
+            name: "High-to-Low Cable Fly",
+            prescription: "3×10-15",
+            sets: 3,
+            cue: "Sweep downward and inward to carve lower/inner pec line"
+          },
+          {
+            id: "overhead_press",
+            name: "Overhead Press",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Adds overall shoulder mass; brace core and press vertically"
+          },
+          {
+            id: "cable_lateral_raise",
+            name: "Cable Lateral Raise",
+            prescription: "3×10-15",
+            sets: 3,
+            cue: "Primary width builder—lead with your elbows and control the eccentric"
+          },
+          {
+            id: "tricep_ss_push",
+            name: "Tricep Superset: Overhead Extension + Pushdown",
+            prescription: "3 supersets",
+            sets: 3,
+            cue: "Long-head stretch overhead immediately into strict cable pushdowns"
+          }
+        ]
+      },
+      {
+        code: "PULL",
+        short: "PUL",
+        dayLabel: "DAY 2 // PULL",
+        title: "Pull — Lats, Upper Back & Biceps",
+        focus: "Maximum V-taper lat flare, 3D rear delts & arm thickness",
+        exercises: [
+          {
+            id: "lat_pulldown",
+            name: "Lat Pulldown",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Primary V-taper width builder—drive your elbows down toward your hips, not back"
+          },
+          {
+            id: "chest_supported_row",
+            name: "Chest-Supported Row",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Eliminate momentum; retract scapulae hard at peak contraction"
+          },
+          {
+            id: "seated_cable_row",
+            name: "Seated Cable Row",
+            prescription: "3×8-15",
+            sets: 3,
+            cue: "Keep elbows tucked close to your sides to bias the lower lats"
+          },
+          {
+            id: "face_pulls",
+            name: "Face Pulls",
+            prescription: "3×12-20",
+            sets: 3,
+            cue: "Builds rear delts to give your shoulders a 3D look from the side and back"
+          },
+          {
+            id: "incline_db_curl",
+            name: "Incline Dumbbell Curl",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Keep elbows pinned behind torso for deep bicep long-head stretch"
+          },
+          {
+            id: "preacher_spider_curl",
+            name: "Preacher/Spider Curl",
+            prescription: "3×8-15",
+            sets: 3,
+            cue: "Strict short-head peak contraction; zero shoulder swing"
+          }
+        ]
+      },
+      {
+        code: "LEGS",
+        short: "LEG",
+        dayLabel: "DAY 3 // LEGS",
+        title: "Legs — Quad Sweep, Posterior & Calves",
+        focus: "Balanced lower-body X-frame proportion",
+        exercises: [
+          {
+            id: "hack_squat_leg_press",
+            name: "Hack Squat or Leg Press",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Quad sweep balances your upper-body width; control deep knee flexion"
+          },
+          {
+            id: "romanian_deadlift",
+            name: "Romanian Deadlift",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Push hips straight back with soft knees until deep hamstring tension"
+          },
+          {
+            id: "seated_leg_curl",
+            name: "Seated Leg Curl",
+            prescription: "3×8-15",
+            sets: 3,
+            cue: "Lock thigh pad tight; pause 1s in full contraction"
+          },
+          {
+            id: "hip_thrust",
+            name: "Hip Thrust",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Posterior pelvic tilt at top; drive straight through heels"
+          },
+          {
+            id: "calf_raise",
+            name: "Calf Raise (full ROM)",
+            prescription: "4×8-15",
+            sets: 4,
+            cue: "2-second pause in deep bottom stretch on every rep—no bouncing"
+          }
+        ]
+      },
+      {
+        code: "UPPER",
+        short: "UPR",
+        dayLabel: "DAY 4 // UPPER",
+        title: "Upper — V-Taper Width & Density",
+        focus: "High-frequency width hits for lats, side delts & upper chest",
+        exercises: [
+          {
+            id: "incline_press",
+            name: "Incline Press",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Second weekly upper-chest shelf stimulus; controlled 2s descent"
+          },
+          {
+            id: "lat_pulldown",
+            name: "Lat Pulldown",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Second weekly hit for maximum lat width"
+          },
+          {
+            id: "overhead_press",
+            name: "Overhead Press",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Strict vertical press for deltoid cap thickness"
+          },
+          {
+            id: "chest_supported_row",
+            name: "Chest-Supported Row",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Upper-back density and mid-trap thickness"
+          },
+          {
+            id: "cable_lateral_raise",
+            name: "Cable Lateral Raise",
+            prescription: "3×10-15",
+            sets: 3,
+            cue: "Second weekly hit for capped side delts"
+          },
+          {
+            id: "face_pulls",
+            name: "Face Pulls",
+            prescription: "3×12-20",
+            sets: 3,
+            cue: "External rotation at peak pull for shoulder health & 3D rear delts"
+          },
+          {
+            id: "hammer_curl",
+            name: "Hammer Curl",
+            prescription: "3×8-15",
+            sets: 3,
+            cue: "Brachialis & forearm thickness to widen upper arm silhouette"
+          },
+          {
+            id: "tricep_ss_upper",
+            name: "Tricep Superset: Dips + Rope Overhead Extension",
+            prescription: "2-3 supersets",
+            sets: 3,
+            cue: "Weighted/bodyweight dips straight into overhead rope stretch"
+          }
+        ]
+      },
+      {
+        code: "LOWER",
+        short: "LWR",
+        dayLabel: "DAY 5 // LOWER",
+        title: "Lower — Quad Sweep, Posterior & Calves",
+        focus: "Second lower-body hypertrophy exposure & progressive load",
+        exercises: [
+          {
+            id: "hack_squat_leg_press",
+            name: "Hack Squat or Leg Press",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Beat Day 3 load or reps with disciplined depth"
+          },
+          {
+            id: "romanian_deadlift",
+            name: "Romanian Deadlift",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Maintain rigid spine and slow eccentric stretch"
+          },
+          {
+            id: "seated_leg_curl",
+            name: "Seated Leg Curl",
+            prescription: "3×8-15",
+            sets: 3,
+            cue: "Full dorsiflexion and controlled negative"
+          },
+          {
+            id: "hip_thrust",
+            name: "Hip Thrust",
+            prescription: "3×8-12",
+            sets: 3,
+            cue: "Explosive concentric drive, 1s squeeze at lockout"
+          },
+          {
+            id: "calf_raise",
+            name: "Calf Raise (full ROM)",
+            prescription: "4×8-15",
+            sets: 4,
+            cue: "Full ankle flexion at bottom, peak plantarflexion at top"
+          }
+        ]
+      }
+    ];
+
+    const CARDIO_CORE_PROTOCOL = [
+      { id: "cc_incline_walk", title: "Incline Treadmill Walk / StairMaster", detail: "25–35 mins @ 125–140 BPM (Zone 2 Waist-Taper Conditioning)" },
+      { id: "cc_hanging_raise", title: "Hanging Leg Raises", detail: "3×12-15 — Curl pelvis upward; zero momentum" },
+      { id: "cc_cable_crunch", title: "Kneeling Cable Crunch", detail: "3×12-15 — Flex thoracic spine downward; keep hips fixed" },
+      { id: "cc_vacuum", title: "Stomach Vacuums + Plank", detail: "3×30-45s — Transverse abdominis tightening for tight waist" }
+    ];
+
+    const REST_DAY_PROTOCOL = [
+      { id: "rest_steps", title: "8,000–10,000 Light Recovery Steps", detail: "Low-impact blood flow without CNS fatigue" },
+      { id: "rest_hydration", title: "Hydration & Electrolytes (3.5L+)", detail: "Replenish glycogen and cellular hydration" },
+      { id: "rest_protein", title: "Hit Daily Protein Target (1.8–2.2g/kg)", detail: "Maximize muscle protein synthesis during full rest" },
+      { id: "rest_sleep", title: "8+ Hours Deep Sleep", detail: "Zero gym session today — prioritize full recovery" }
+    ];
+
+    /* ==========================================================================
+       2. 3-YEAR ROLLING SCHEDULE ENGINE (JAN 1, 2026 – DEC 31, 2029)
+       Rule:
+       - Every Friday (getDay() === 5) is LOCKED as FULL REST (no gym).
+       - Every Sunday (getDay() === 0) is CONDITIONING (Cardio & Core).
+       - The remaining 5 days of every week (Mon, Tue, Wed, Thu, Sat) cycle
+         continuously in exact order: Push -> Pull -> Legs -> Upper -> Lower.
+       ========================================================================== */
+    const MIN_DATE_STR = "2026-01-01";
+    const MAX_DATE_STR = "2029-12-31";
+    const EPOCH_START = new Date(2026, 0, 1); // Jan 1, 2026
+
+    function parseDateStr(str) {
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function clampDateStr(str) {
+      if (str < MIN_DATE_STR) return MIN_DATE_STR;
+      if (str > MAX_DATE_STR) return MAX_DATE_STR;
+      return str;
+    }
+
+    function getTodayClamped() {
+      const now = new Date();
+      return clampDateStr(formatDateStr(now));
+    }
+
+    function addDays(dateStr, delta) {
+      const d = parseDateStr(dateStr);
+      d.setDate(d.getDate() + delta);
+      return formatDateStr(d);
+    }
+
+    // Build deterministic lookup map for every single day from 2026-01-01 to 2029-12-31
+    const SCHEDULE_MAP = new Map();
+    (function buildThreeYearSchedule() {
+      let cursor = new Date(2026, 0, 1);
+      const end = new Date(2029, 11, 31);
+      let liftCounter = 0;
+
+      while (cursor <= end) {
+        const key = formatDateStr(cursor);
+        const dow = cursor.getDay(); // 0=Sun, 5=Fri
+
+        if (dow === 5) {
+          SCHEDULE_MAP.set(key, {
+            type: "REST",
+            code: "REST",
+            short: "RST",
+            dayLabel: "FRIDAY // LOCKED FULL REST",
+            title: "Full Rest — No Gym",
+            focus: "Complete nervous system & muscular recovery"
+          });
+        } else if (dow === 0) {
+          SCHEDULE_MAP.set(key, {
+            type: "CARDIO",
+            code: "CARDIO",
+            short: "C&C",
+            dayLabel: "CONDITIONING // CARDIO & CORE",
+            title: "Cardio & Core Conditioning",
+            focus: "Waist-tightening core work & Zone 2 aerobic output"
+          });
+        } else {
+          const splitObj = LIFTING_SPLIT[liftCounter % 5];
+          SCHEDULE_MAP.set(key, {
+            type: "LIFT",
+            splitIndex: liftCounter % 5,
+            ...splitObj
+          });
+          liftCounter++;
+        }
+
+        cursor.setDate(cursor.getDate() + 1);
+      }
+    })();
+
+    function getScheduleForDate(dateStr) {
+      return SCHEDULE_MAP.get(clampDateStr(dateStr));
+    }
+
+    /* ==========================================================================
+       3. LOCAL STORAGE PERSISTENCE & "LAST TIME" MEMORY ENGINE
+       ========================================================================== */
+    const STORAGE_KEY = "vtaper_os_2026_2029_v1";
+
+    let appState = {
+      logs: {},          // { "YYYY-MM-DD": { exercises: { exId: [{ weight, reps, done }] }, checklist: { itemId: bool } } }
+      completedDays: {}  // { "YYYY-MM-DD": true }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            appState.logs = parsed.logs || {};
+            appState.completedDays = parsed.completedDays || {};
+          }
+        }
+      } catch (err) {
+        console.error("Failed to load state:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showToast("STORAGE FULL");
+      }
+    }
+
+    function ensureExerciseLog(dateStr, exId, setCount) {
+      if (!appState.logs[dateStr]) appState.logs[dateStr] = { exercises: {}, checklist: {} };
+      if (!appState.logs[dateStr].exercises) appState.logs[dateStr].exercises = {};
+      if (!appState.logs[dateStr].exercises[exId]) {
+        appState.logs[dateStr].exercises[exId] = Array.from({ length: setCount }, () => ({
+          weight: "",
+          reps: "",
+          done: false
+        }));
+      }
+      return appState.logs[dateStr].exercises[exId];
+    }
+
+    // Query strictly prior dates for this exerciseId that have at least one logged weight or rep
+    function getLastTimeMemory(currentDateStr, exId) {
+      const priorDates = Object.keys(appState.logs)
+        .filter(d => d < currentDateStr)
+        .sort((a, b) => b.localeCompare(a)); // Descending (most recent first)
+
+      for (const d of priorDates) {
+        const sets = appState.logs[d]?.exercises?.[exId];
+        if (Array.isArray(sets)) {
+          const validSets = sets.filter(s => (s.weight !== "" && s.weight !== null) || (s.reps !== "" && s.reps !== null));
+          if (validSets.length > 0) {
+            return {
+              date: d,
+              sets: sets
+            };
+          }
+        }
+      }
+      return null;
+    }
+
+    function formatShortHumanDate(dateStr) {
+      const d = parseDateStr(dateStr);
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    }
+
+    /* ==========================================================================
+       4. APP UI STATE & REST TIMER WITH WEB AUDIO CHIME
+       ========================================================================== */
+    let activeTab = "workout";
+    let selectedDate = getTodayClamped();
+    let calYear = parseDateStr(selectedDate).getFullYear();
+    let calMonth = parseDateStr(selectedDate).getMonth();
+    let confirmResetArmed = false;
+
+    // Rest Timer State
+    let timerSeconds = 90;
+    let timerRemaining = 0;
+    let timerInterval = null;
+    let timerFinishedFlash = false;
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [880, 1174.66].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.18, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function startTimer(sec) {
+      clearInterval(timerInterval);
+      timerFinishedFlash = false;
+      timerSeconds = sec;
+      timerRemaining = sec;
+      updateTimerDOM();
+
+      timerInterval = setInterval(() => {
+        timerRemaining--;
+        if (timerRemaining <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerRemaining = 0;
+          timerFinishedFlash = true;
+          playChime();
+          showToast("REST COMPLETE // NEXT SET");
+        }
+        updateTimerDOM();
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRemaining = 0;
+      timerFinishedFlash = false;
+      updateTimerDOM();
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerDOM() {
+      const card = document.getElementById("rest-timer-card");
+      const clock = document.getElementById("rest-timer-clock");
+      const lbl = document.getElementById("rest-timer-label");
+      if (!card || !clock) return;
+
+      clock.textContent = formatClock(timerRemaining);
+      card.classList.toggle("running", timerInterval !== null);
+      card.classList.toggle("finished", timerFinishedFlash);
+      lbl.textContent = timerInterval !== null
+        ? "RESTING // ACTIVE"
+        : timerFinishedFlash
+          ? "READY // GO"
+          : "REST TIMER";
+    }
+
+    /* ==========================================================================
+       5. TOAST & INTERACTION HANDLERS
+       ========================================================================== */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2100);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      confirmResetArmed = false;
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      if (tab === "calendar") {
+        const d = parseDateStr(selectedDate);
+        calYear = d.getFullYear();
+        calMonth = d.getMonth();
+      }
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function selectDate(dateStr) {
+      selectedDate = clampDateStr(dateStr);
+      const d = parseDateStr(selectedDate);
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      renderApp();
+    }
+
+    function jumpToToday() {
+      selectedDate = getTodayClamped();
+      const d = parseDateStr(selectedDate);
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      renderApp();
+      showToast("JUMPED TO TODAY");
+    }
+
+    function handleSetInput(exId, setIdx, field, value, totalSets) {
+      const sets = ensureExerciseLog(selectedDate, exId, totalSets);
+      sets[setIdx][field] = value;
+      saveState();
+    }
+
+    function toggleSetCheck(exId, setIdx, totalSets) {
+      const sets = ensureExerciseLog(selectedDate, exId, totalSets);
+      sets[setIdx].done = !sets[setIdx].done;
+      saveState();
+
+      // Auto-start 90s rest timer when checking off a set if timer is idle
+      if (sets[setIdx].done && !timerInterval) {
+        startTimer(90);
+      }
+      renderMainContent(false);
+    }
+
+    function copyLastTimeToExercise(exId, totalSets) {
+      const last = getLastTimeMemory(selectedDate, exId);
+      if (!last) return;
+      const sets = ensureExerciseLog(selectedDate, exId, totalSets);
+      for (let i = 0; i < totalSets; i++) {
+        if (last.sets[i]) {
+          sets[i].weight = last.sets[i].weight || "";
+          sets[i].reps = last.sets[i].reps || "";
+        }
+      }
+      saveState();
+      renderMainContent(false);
+      showToast("COPIED PREVIOUS NUMBERS");
+    }
+
+    function toggleChecklistItem(itemId) {
+      if (!appState.logs[selectedDate]) appState.logs[selectedDate] = { exercises: {}, checklist: {} };
+      if (!appState.logs[selectedDate].checklist) appState.logs[selectedDate].checklist = {};
+      appState.logs[selectedDate].checklist[itemId] = !appState.logs[selectedDate].checklist[itemId];
+      saveState();
+      renderMainContent(false);
+    }
+
+    function toggleCompleteDay() {
+      if (appState.completedDays[selectedDate]) {
+        delete appState.completedDays[selectedDate];
+        showToast("DAY UNMARKED");
+      } else {
+        appState.completedDays[selectedDate] = true;
+        showToast("SESSION LOGGED COMPLETE");
+      }
+      saveState();
+      renderHeader();
+      renderMainContent(false);
+    }
+
+    /* ==========================================================================
+       6. HEADER & 7-DAY QUICK-SELECT STRIP RENDERER
+       ========================================================================== */
+    function renderHeader() {
+      const header = document.getElementById("top-header");
+      const todayStr = getTodayClamped();
+      const dObj = parseDateStr(selectedDate);
+      const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+      const dowNames = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+      // Build 7-day strip centered around selectedDate (-3 to +3 days)
+      let stripHTML = "";
+      for (let offset = -3; offset <= 3; offset++) {
+        const dayStr = addDays(selectedDate, offset);
+        if (dayStr < MIN_DATE_STR || dayStr > MAX_DATE_STR) {
+          stripHTML += `<div class="day-chip" style="opacity:0.2;pointer-events:none;"><span class="dow">—</span><span class="dom">—</span></div>`;
+          continue;
+        }
+        const info = getScheduleForDate(dayStr);
+        const dt = parseDateStr(dayStr);
+        const isSelected = dayStr === selectedDate;
+        const isToday = dayStr === todayStr;
+        const isDone = !!appState.completedDays[dayStr];
+
+        stripHTML += `
+          <button class="day-chip ${isSelected ? "selected" : ""}" onclick="selectDate('${dayStr}')">
+            <span class="dow">${dowNames[dt.getDay()]}</span>
+            <span class="dom">${dt.getDate()}</span>
+            <span class="split-mini">${info.short}</span>
+            <span class="dot-row">
+              ${isToday ? '<span class="dot-today" title="Today"></span>' : ""}
+              ${isDone ? '<span class="dot-done" title="Completed"></span>' : ""}
+            </span>
+          </button>
+        `;
+      }
+
+      header.innerHTML = `
+        <div class="header-row">
+          <div>
+            <div class="brand-tag">V-TAPER OS // ${dObj.getFullYear()}</div>
+            <div class="header-title">${monthNames[dObj.getMonth()]} ${dObj.getDate()}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${selectedDate !== todayStr ? `<button class="pill-btn" onclick="jumpToToday()">TODAY</button>` : `<span class="pill-btn active-solid">LIVE</span>`}
+          </div>
+        </div>
+        ${activeTab === "workout" ? `<div class="week-strip">${stripHTML}</div>` : ""}
+      `;
+    }
+
+    /* ==========================================================================
+       7. WORKOUT, CALENDAR, AND STORAGE VIEW RENDERERS
+       ========================================================================== */
+    function renderMainContent(animate = true) {
+      const main = document.getElementById("main-content");
+      const animClass = animate ? "animate-in" : "";
+
+      if (activeTab === "workout") {
+        const sched = getScheduleForDate(selectedDate);
+        const isDayDone = !!appState.completedDays[selectedDate];
+
+        // Compact Rest Timer Bar
+        let html = `
+          <div id="rest-timer-card" class="timer-card ${timerInterval ? "running" : ""} ${timerFinishedFlash ? "finished" : ""} ${animClass}">
+            <div class="timer-display-wrap">
+              <span id="rest-timer-label" class="timer-label">${timerInterval ? "RESTING // ACTIVE" : "REST TIMER"}</span>
+              <span id="rest-timer-clock" class="timer-clock">${formatClock(timerRemaining)}</span>
+            </div>
+            <div class="timer-presets">
+              <button class="t-btn" onclick="startTimer(60)">60s</button>
+              <button class="t-btn" onclick="startTimer(90)">90s</button>
+              <button class="t-btn" onclick="startTimer(120)">2m</button>
+              <button class="t-btn reset-btn" onclick="resetTimer()">RST</button>
+            </div>
+          </div>
+        `;
+
+        if (sched.type === "LIFT") {
+          // Calculate completed sets count
+          let totalSets = 0;
+          let completedSets = 0;
+          sched.exercises.forEach(ex => {
+            totalSets += ex.sets;
+            const logged = ensureExerciseLog(selectedDate, ex.id, ex.sets);
+            completedSets += logged.filter(s => s.done).length;
+          });
+
+          html += `
+            <div class="hero-card ${animClass}">
+              <div class="hero-top">
+                <div>
+                  <div class="cycle-badge">${sched.dayLabel}</div>
+                  <h1 class="hero-title">${sched.title}</h1>
+                  <div class="hero-subtitle">${sched.focus}</div>
+                </div>
+                <div class="progress-ring-text">${completedSets}/${totalSets} SETS</div>
+              </div>
+            </div>
+          `;
+
+          sched.exercises.forEach((ex, idx) => {
+            const sets = ensureExerciseLog(selectedDate, ex.id, ex.sets);
+            const allChecked = sets.every(s => s.done);
+            const lastTime = getLastTimeMemory(selectedDate, ex.id);
+
+            let lastTimeSummary = "NO PRIOR LOG — SET BASELINE";
+            if (lastTime) {
+              const formattedSets = lastTime.sets
+                .filter(s => s.weight !== "" || s.reps !== "")
+                .map(s => `${s.weight || "0"}×${s.reps || "0"}`)
+                .join(" · ");
+              lastTimeSummary = `${formattedSets} (${formatShortHumanDate(lastTime.date)})`;
+            }
+
+            let setRowsHTML = "";
+            for (let i = 0; i < ex.sets; i++) {
+              const s = sets[i];
+              const prevW = lastTime?.sets?.[i]?.weight || "—";
+              const prevR = lastTime?.sets?.[i]?.reps || "—";
+
+              setRowsHTML += `
+                <div class="set-row ${s.done ? "checked" : ""}">
+                  <div class="set-num">${i + 1}</div>
+                  <input
+                    class="num-input"
+                    type="number"
+                    inputmode="decimal"
+                    step="any"
+                    placeholder="${prevW}"
+                    value="${s.weight}"
+                    oninput="handleSetInput('${ex.id}', ${i}, 'weight', this.value, ${ex.sets})"
+                    aria-label="Set ${i + 1} Weight"
+                  />
+                  <input
+                    class="num-input"
+                    type="number"
+                    inputmode="numeric"
+                    placeholder="${prevR}"
+                    value="${s.reps}"
+                    oninput="handleSetInput('${ex.id}', ${i}, 'reps', this.value, ${ex.sets})"
+                    aria-label="Set ${i + 1} Reps"
+                  />
+                  <button
+                    class="check-btn ${s.done ? "active" : ""}"
+                    onclick="toggleSetCheck('${ex.id}', ${i}, ${ex.sets})"
+                    aria-label="Complete Set ${i + 1}"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              `;
+            }
+
+            html += `
+              <section class="ex-card ${allChecked ? "all-checked" : ""} ${animClass}" style="animation-delay:${idx * 0.03}s">
+                <div class="ex-header">
+                  <div class="ex-name">${ex.name}</div>
+                  <div class="ex-prescription">${ex.prescription}</div>
+                </div>
+                <div class="ex-cue">${ex.cue}</div>
+
+                <div class="last-time-bar">
+                  <div class="lt-info">
+                    <span class="lt-tag">LAST TIME</span>
+                    <span class="lt-data">${lastTimeSummary}</span>
+                  </div>
+                  ${lastTime ? `<button class="lt-copy-btn" onclick="copyLastTimeToExercise('${ex.id}', ${ex.sets})">FILL</button>` : ""}
+                </div>
+
+                <div class="sets-grid">
+                  <div class="set-head-row">
+                    <span>SET</span>
+                    <span>WEIGHT</span>
+                    <span>REPS</span>
+                    <span>DONE</span>
+                  </div>
+                  ${setRowsHTML}
+                </div>
+              </section>
+            `;
+          });
+
+          html += `
+            <button class="complete-day-btn ${isDayDone ? "completed-state" : ""}" onclick="toggleCompleteDay()">
+              ${isDayDone ? "✓ WORKOUT COMPLETED (TAP TO UNDO)" : "COMPLETE WORKOUT"}
+            </button>
+          `;
+        } else if (sched.type === "CARDIO") {
+          const checklist = appState.logs[selectedDate]?.checklist || {};
+          html += `
+            <div class="hero-card ${animClass}">
+              <div class="cycle-badge">${sched.dayLabel}</div>
+              <h1 class="hero-title">${sched.title}</h1>
+              <div class="hero-subtitle">${sched.focus}. Keeps waist tight while preserving lifting recovery.</div>
+            </div>
+          `;
+
+          CARDIO_CORE_PROTOCOL.forEach(item => {
+            const checked = !!checklist[item.id];
+            html += `
+              <div class="protocol-item ${checked ? "checked" : ""} ${animClass}">
+                <div>
+                  <div class="ex-name" style="font-size:14.5px;">${item.title}</div>
+                  <div class="ex-cue">${item.detail}</div>
+                </div>
+                <button class="check-btn ${checked ? "active" : ""}" onclick="toggleChecklistItem('${item.id}')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </button>
+              </div>
+            `;
+          });
+
+          html += `
+            <button class="complete-day-btn ${isDayDone ? "completed-state" : ""}" onclick="toggleCompleteDay()">
+              ${isDayDone ? "✓ CONDITIONING COMPLETED" : "MARK CONDITIONING COMPLETE"}
+            </button>
+          `;
+        } else {
+          // FRIDAY FULL REST
+          const checklist = appState.logs[selectedDate]?.checklist || {};
+          html += `
+            <div class="hero-card ${animClass}">
+              <div class="cycle-badge">${sched.dayLabel}</div>
+              <h1 class="hero-title">${sched.title}</h1>
+              <div class="hero-subtitle">Fridays are permanently locked as Full Rest across the 2026–2029 calendar. Zero lifting—grow while you recover.</div>
+            </div>
+          `;
+
+          REST_DAY_PROTOCOL.forEach(item => {
+            const checked = !!checklist[item.id];
+            html += `
+              <div class="protocol-item ${checked ? "checked" : ""} ${animClass}">
+                <div>
+                  <div class="ex-name" style="font-size:14.5px;">${item.title}</div>
+                  <div class="ex-cue">${item.detail}</div>
+                </div>
+                <button class="check-btn ${checked ? "active" : ""}" onclick="toggleChecklistItem('${item.id}')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </button>
+              </div>
+            `;
+          });
+
+          html += `
+            <button class="complete-day-btn ${isDayDone ? "completed-state" : ""}" onclick="toggleCompleteDay()">
+              ${isDayDone ? "✓ RECOVERY LOGGED" : "LOG FULL REST DAY"}
+            </button>
+          `;
+        }
+
+        main.innerHTML = html;
+      } else if (activeTab === "calendar") {
+        renderCalendarView(main, animClass);
+      } else if (activeTab === "storage") {
+        renderStorageView(main, animClass);
+      }
+    }
+
+    /* ==========================================================================
+       8. 3-YEAR CALENDAR VIEW (2026–2029)
+       ========================================================================== */
+    function changeCalMonth(delta) {
+      let m = calMonth + delta;
+      let y = calYear;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      if (y < 2026 || y > 2029) return;
+      calYear = y;
+      calMonth = m;
+      renderMainContent(false);
+    }
+
+    function setCalMonthYear(y, m) {
+      calYear = Number(y);
+      calMonth = Number(m);
+      renderMainContent(false);
+    }
+
+    function openDateFromCalendar(dateStr) {
+      selectedDate = dateStr;
+      switchTab("workout");
+    }
+
+    function renderCalendarView(container, animClass) {
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const todayStr = getTodayClamped();
+
+      const firstDay = new Date(calYear, calMonth, 1);
+      const startDow = firstDay.getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      let monthOptions = monthNames.map((name, idx) =>
+        `<option value="${idx}" ${idx === calMonth ? "selected" : ""}>${name.slice(0, 3).toUpperCase()}</option>`
+      ).join("");
+
+      let yearOptions = [2026, 2027, 2028, 2029].map(y =>
+        `<option value="${y}" ${y === calYear ? "selected" : ""}>${y}</option>`
+      ).join("");
+
+      let cellsHTML = "";
+      for (let e = 0; e < startDow; e++) {
+        cellsHTML += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dStr = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const sched = getScheduleForDate(dStr);
+        const isSelected = dStr === selectedDate;
+        const isToday = dStr === todayStr;
+        const isDone = !!appState.completedDays[dStr];
+
+        let typeClass = "";
+        if (sched.type === "REST") typeClass = "is-rest";
+        if (sched.type === "CARDIO") typeClass = "is-cardio";
+
+        cellsHTML += `
+          <button
+            class="cal-cell ${typeClass} ${isSelected ? "is-selected" : ""} ${isToday ? "is-today" : ""}"
+            onclick="openDateFromCalendar('${dStr}')"
+          >
+            <span class="cal-num">${day}</span>
+            <span class="cal-tag">${sched.short}</span>
+            ${isDone ? `<span class="cal-status-dot"></span>` : `<span style="height:5px;"></span>`}
+          </button>
+        `;
+      }
+
+      const prevDisabled = calYear === 2026 && calMonth === 0 ? "disabled" : "";
+      const nextDisabled = calYear === 2029 && calMonth === 11 ? "disabled" : "";
+
+      container.innerHTML = `
+        <div class="hero-card ${animClass}">
+          <div class="cycle-badge">ROLLING 3-YEAR ENGINE</div>
+          <h1 class="hero-title">2026–2029 Schedule</h1>
+          <div class="hero-subtitle">Fridays locked Full Rest · Sundays Cardio & Core · 5-Day V-Taper Split continuously mapped. Tap any date to log.</div>
+        </div>
+
+        <div class="cal-controls ${animClass}">
+          <button class="cal-nav-btn" ${prevDisabled} onclick="changeCalMonth(-1)">‹</button>
+          <div class="cal-select-group">
+            <select class="cal-select" onchange="setCalMonthYear(${calYear}, this.value)">${monthOptions}</select>
+            <select class="cal-select" onchange="setCalMonthYear(this.value, ${calMonth})">${yearOptions}</select>
+          </div>
+          <button class="cal-nav-btn" ${nextDisabled} onclick="changeCalMonth(1)">›</button>
+        </div>
+
+        <div class="cal-grid-wrap ${animClass}">
+          <div class="cal-weekdays">
+            <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+          </div>
+          <div class="cal-days">
+            ${cellsHTML}
+          </div>
+        </div>
+
+        <div class="hero-card ${animClass}" style="padding:12px 14px;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--text-secondary);">
+            <span>PSH / PUL / LEG / UPR / LWR = LIFT</span>
+            <span>C&C = CARDIO & CORE</span>
+            <span>RST = LOCKED FRIDAY</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. STORAGE TAB (STATS, CLIPBOARD JSON BACKUP / RESTORE)
+       ========================================================================== */
+    function renderStorageView(container, animClass) {
+      const completedCount = Object.keys(appState.completedDays).length;
+      const loggedDatesCount = Object.keys(appState.logs).length;
+      let totalCompletedSets = 0;
+      Object.values(appState.logs).forEach(dayObj => {
+        if (dayObj.exercises) {
+          Object.values(dayObj.exercises).forEach(arr => {
+            if (Array.isArray(arr)) {
+              totalCompletedSets += arr.filter(s => s.done).length;
+            }
+          });
+        }
+      });
+
+      const exportStr = JSON.stringify(appState, null, 2);
+
+      container.innerHTML = `
+        <div class="hero-card ${animClass}">
+          <div class="cycle-badge">LOCAL PERSISTENCE // JSON</div>
+          <h1 class="hero-title">Data & Backup</h1>
+          <div class="hero-subtitle">All weights, reps, checkmarks, and "LAST TIME" records are saved offline on this device.</div>
+        </div>
+
+        <div class="stat-grid ${animClass}">
+          <div class="stat-box">
+            <div class="stat-val">${completedCount}</div>
+            <div class="stat-lbl">Completed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${totalCompletedSets}</div>
+            <div class="stat-lbl">Sets Done</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${loggedDatesCount}</div>
+            <div class="stat-lbl">Active Days</div>
+          </div>
+        </div>
+
+        <div class="ex-card ${animClass}" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="ex-header">
+            <div class="ex-name">JSON Backup / Restore</div>
+            <div class="ex-prescription">${(exportStr.length / 1024).toFixed(1)} KB</div>
+          </div>
+          <textarea id="json-textarea" class="json-box" spellcheck="false">${exportStr}</textarea>
+          <div class="action-row">
+            <button class="sec-btn" onclick="copyJsonBackup()">COPY JSON</button>
+            <button class="sec-btn" onclick="restoreJsonBackup()">RESTORE JSON</button>
+          </div>
+          <button
+            id="wipe-btn"
+            class="sec-btn"
+            style="border-color:rgba(255,255,255,0.2);color:var(--text-secondary);margin-top:4px;"
+            onclick="handleWipeStorage()"
+          >
+            RESET ALL DATA
+          </button>
+        </div>
+      `;
+    }
+
+    function copyJsonBackup() {
+      const textarea = document.getElementById("json-textarea");
+      if (!textarea) return;
+      textarea.value = JSON.stringify(appState, null, 2);
+      textarea.select();
+      textarea.setSelectionRange(0, 999999);
+      try {
+        document.execCommand("copy");
+        showToast("JSON COPIED TO CLIPBOARD");
+      } catch (e) {
+        showToast("SELECT & COPY MANUALLY");
+      }
+    }
+
+    function restoreJsonBackup() {
+      const textarea = document.getElementById("json-textarea");
+      if (!textarea) return;
+      try {
+        const parsed = JSON.parse(textarea.value.trim());
+        if (!parsed || typeof parsed !== "object" || typeof parsed.logs !== "object") {
+          showToast("INVALID JSON FORMAT");
+          return;
+        }
+        appState = {
+          logs: parsed.logs || {},
+          completedDays: parsed.completedDays || {}
+        };
+        saveState();
+        renderApp();
+        showToast("BACKUP RESTORED");
+      } catch (err) {
+        showToast("JSON PARSE ERROR");
+      }
+    }
+
+    function handleWipeStorage() {
+      const btn = document.getElementById("wipe-btn");
+      if (!confirmResetArmed) {
+        confirmResetArmed = true;
+        if (btn) {
+          btn.textContent = "TAP AGAIN TO CONFIRM WIPE";
+          btn.style.background = "#ffffff";
+          btn.style.color = "#000000";
+        }
+        return;
+      }
+      appState = { logs: {}, completedDays: {} };
+      saveState();
+      confirmResetArmed = false;
+      renderApp();
+      showToast("ALL DATA CLEARED");
+    }
+
+    /* ==========================================================================
+       10. INITIALIZATION & ANIMATED BOOT SEQUENCE
+       ========================================================================== */
+    function renderApp() {
+      renderHeader();
+      renderMainContent(true);
+    }
+
+    function runBootSequence() {
+      const bar = document.getElementById("boot-bar");
+      const pct = document.getElementById("boot-pct");
+      const screen = document.getElementById("boot-screen");
+
+      let progress = 0;
+      const stages = [
+        "MOUNTING 2026–2029 CALENDAR...",
+        "LOADING V-TAPER SPLIT...",
+        "SYNCING LOCAL MEMORY...",
+        "SYSTEM READY"
+      ];
+
+      const step = setInterval(() => {
+        progress += Math.floor(Math.random() * 14) + 9;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(step);
+          bar.style.width = "100%";
+          pct.textContent = `${stages[3]} // 100%`;
+          setTimeout(() => {
+            screen.classList.add("fade-out");
+          }, 220);
+        } else {
+          bar.style.width = `${progress}%`;
+          const stageIdx = Math.min(2, Math.floor(progress / 34));
+          pct.textContent = `${stages[stageIdx]} // ${progress}%`;
+        }
+      }, 45);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderApp();
+      runBootSequence();
+    });
+  </script>
+</body>
+</html>
